@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="AI Assistant phân tích dữ liệu TT4B.">
+  <title>TT4B AI — GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-ai">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page tt-ai-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>TT4B AI</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Read-only intelligence</span><h1>TT4B AI Assistant</h1><p>Hỏi đáp, phân tích và tạo báo cáo từ dữ liệu đã có. AI không tự sửa số liệu, duyệt KPI hoặc khóa kết quả.</p></div>
+          <div class="tt-head-actions"><span class="tt-badge success">● 18 nguồn đã sẵn sàng</span><button class="btn" type="button" data-toast="Đã tạo cuộc trò chuyện mới">＋ Cuộc trò chuyện mới</button></div>
+        </div>
+
+        <div class="tt-ai-shell">
+          <aside class="tt-ai-sidebar">
+            <button class="btn btn-dark tt-block-btn" type="button" data-toast="Đã tạo cuộc trò chuyện mới">＋ Chat mới</button>
+            <label class="tt-search"><span>⌕</span><input class="input" placeholder="Tìm lịch sử…"></label>
+            <div class="tt-ai-sidebar-section"><strong>Hôm nay</strong><button class="active" type="button"><span>Tiến độ KPI tháng 08</span><small>14:36</small></button><button type="button"><span>BC chi tiêu cao nhất</span><small>13:08</small></button><button type="button"><span>Tài khoản gần đạt AAP</span><small>10:42</small></button></div>
+            <div class="tt-ai-sidebar-section"><strong>Tuần này</strong><button type="button"><span>Hiệu suất TT4B Growth</span><small>04/08</small></button><button type="button"><span>Đối soát Confirmed Spend</span><small>02/08</small></button><button type="button"><span>So sánh AAP tháng 07–08</span><small>01/08</small></button></div>
+            <div class="tt-ai-access"><div><i>✓</i><span><strong>Phạm vi truy cập</strong><small>BOD · Toàn bộ TT4B</small></span></div><p>Câu trả lời tuân theo quyền hiện tại và luôn kèm nguồn.</p></div>
+          </aside>
+
+          <section class="tt-ai-chat">
+            <div class="tt-ai-contextbar"><div><span class="tt-badge info">Tháng 08/2026</span><span>Barem BOD v2</span><span>4 chương trình AAP</span></div><button class="btn btn-sm" type="button" data-toast="Đã mở cấu hình nguồn AI">⚙ Nguồn dữ liệu</button></div>
+            <div class="tt-ai-messages" id="ttAiAnswer" aria-live="polite">
+              <article class="tt-ai-message assistant"><div class="tt-ai-avatar">AI</div><div class="tt-ai-bubble"><h2>Chào anh Nguyễn Anh</h2><p>Tôi có thể phân tích 6 Business Center, 30 tài khoản quảng cáo, Barem BOD v2, 4 chương trình AAP và kết quả hiệu suất tháng 08/2026.</p><p>Hãy chọn một câu hỏi mẫu hoặc hỏi trực tiếp. Mọi câu trả lời đều ghi rõ nguồn và thời gian cập nhật.</p><div class="tt-ai-safety"><span>ⓘ</span><p>AI chỉ đọc và phân tích; không tự chỉnh spend, thay đổi barem, duyệt KPI, khóa kết quả hoặc quyết định thưởng.</p></div></div></article>
+            </div>
+            <div class="tt-ai-prompts" aria-label="Câu hỏi gợi ý">
+              <button type="button" data-tt-prompt="Tháng này đã đạt KPI chưa?">Tháng này đã đạt KPI chưa?</button>
+              <button type="button" data-tt-prompt="BC nào có chi tiêu cao nhất?">BC nào chi tiêu cao nhất?</button>
+              <button type="button" data-tt-prompt="Tài khoản nào gần đạt mốc AAP?">Tài khoản gần đạt AAP?</button>
+              <button type="button" data-tt-prompt="Vì sao Minh Trần chưa đạt KPI?">Vì sao nhân sự chưa đạt KPI?</button>
+              <button type="button" data-tt-prompt="Tạo báo cáo hiệu suất tháng 08/2026">Tạo báo cáo hiệu suất tháng</button>
+            </div>
+            <div class="tt-ai-composer">
+              <div class="tt-ai-composer-inner"><textarea id="ttAiQuestion" rows="2" placeholder="Hỏi dữ liệu TT4B, ví dụ: Còn thiếu bao nhiêu để đạt KPI?"></textarea><div class="tt-ai-composer-actions"><div><button class="tt-icon-button" type="button" title="Đính kèm phạm vi">＋</button><button class="tt-icon-button" type="button" title="Chọn nguồn">▤</button><span>AI có thể mắc lỗi. Hãy kiểm tra nguồn số liệu.</span></div><button class="btn btn-dark" id="ttAskAi" type="button">Hỏi AI ↑</button></div></div>
+            </div>
+          </section>
+
+          <aside class="tt-ai-sources">
+            <div class="tt-panel-head"><div><h2>Ngữ cảnh đang đọc</h2><p>Cập nhật gần nhất 14:30</p></div></div>
+            <div class="tt-source-list">
+              <article><i class="success">✓</i><div><strong>Business Centers</strong><span>6 bản ghi · 1 cảnh báo</span></div><b>Live</b></article>
+              <article><i class="success">✓</i><div><strong>Ad Accounts</strong><span>30 tài khoản · dữ liệu 5 ngày</span></div><b>Live</b></article>
+              <article><i class="success">✓</i><div><strong>Barem BOD</strong><span>08/2026 · Version 2</span></div><b>Locked</b></article>
+              <article><i class="success">✓</i><div><strong>AAP Programs</strong><span>2 đang áp dụng · 8 tài liệu</span></div><b>Đã đối soát</b></article>
+              <article><i class="warning">!</i><div><strong>Confirmed Spend</strong><span>220 triệu chờ đối soát</span></div><b>Partial</b></article>
+            </div>
+            <div class="tt-ai-citation-note"><strong>Nguyên tắc trả lời</strong><ul><li>Nêu kết quả và công thức.</li><li>Ghi Barem/Version áp dụng.</li><li>Liệt kê BC hoặc tài khoản liên quan.</li><li>Ghi thời gian cập nhật.</li></ul></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

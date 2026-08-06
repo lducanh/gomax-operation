@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Shop & Team — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="shops">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>Shop & Team</h1><p>Theo dõi shop được add theo tháng, GMV của shop, quyền dữ liệu và hiệu suất của từng nhân sự phụ trách.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã mở form phân công shop demo">＋ Phân công shop</button><button class="btn btn-dark" data-toast="Đã xuất báo cáo nhân sự demo">⇩ Xuất báo cáo</button></div></div>
+  <section class="grid grid-4"><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-blue">▦</span>Active shop</div><div class="kpi-value">286</div><div class="kpi-delta">↑ 12% theo tháng</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-green">＋</span>Shop mới</div><div class="kpi-value">42</div><div class="kpi-delta">13 shop còn thiếu target</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-purple">◉</span>GMV quản lý</div><div class="kpi-value">12,8 tỷ</div><div class="kpi-delta">↑ 18% theo tháng</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-orange">!</span>Shop cần chú ý</div><div class="kpi-value">12</div><div class="kpi-delta down">4 shop giảm GMV mạnh</div></article></section>
+  <section class="card card-pad mt-16"><div class="card-header"><div><div class="card-title">Danh sách shop</div><div class="card-desc"><span id="shopCount">12</span> shop trong bảng demo</div></div></div><div class="filters"><input id="shopSearch" class="input" placeholder="Tìm shop, mã shop hoặc nhân sự..."><select id="teamFilter" class="select"><option value="">Tất cả team</option><option>Team A</option><option>Team B</option><option>Team C</option></select><select id="statusFilter" class="select"><option value="">Tất cả trạng thái</option><option>Đang hoạt động</option><option>Cần chú ý</option><option>Nguy cơ rời</option></select><div class="filter-spacer"></div><button class="btn btn-sm" data-toast="Bộ lọc đã được lưu">Lưu bộ lọc</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Shop</th><th>Ngành</th><th>Phụ trách</th><th>Ngày add</th><th>GMV tháng</th><th>Tăng trưởng</th><th>Trạng thái</th><th>Quyền dữ liệu</th></tr></thead><tbody id="shopRows"></tbody></table></div><div class="pagination"><span>Hiển thị dữ liệu demo</span><div class="page-buttons"><button class="page-btn active">1</button><button class="page-btn">2</button><button class="page-btn">3</button></div></div></section>
+  <section class="grid grid-3 mt-16"><article class="card card-pad"><div class="card-header"><div><div class="card-title">KPI nhân sự nổi bật</div><div class="card-desc">6 nhân sự đầu tiên trong dữ liệu demo</div></div></div><div id="employeeBars" class="chart-wrap"></div></article><article class="card card-pad span-2"><div class="card-header"><div><div class="card-title">Hiệu suất nhân sự</div><div class="card-desc">Kết hợp shop mới, active shop, GMV và retention</div></div><a class="btn btn-sm" href="scorecard.html">Xem barem</a></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Nhân sự</th><th>Team</th><th>Shop mới</th><th>Active</th><th>GMV</th><th>Retention</th><th>KPI</th></tr></thead><tbody id="employeeRows"></tbody></table></div></article></section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Báo cáo — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="reports">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>Báo cáo quản trị</h1><p>Tạo báo cáo nhanh từ dữ liệu shop, nhân sự, KPI và chính sách. Các số liệu dưới đây đều là dữ liệu demo.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã lưu mẫu báo cáo demo">Lưu mẫu</button><button class="btn btn-dark" data-toast="Đã tạo PDF demo">⇩ Xuất PDF</button></div></div>
+  <section class="grid grid-4"><article class="report-card"><span class="kpi-icon soft-blue">▦</span><h3>Báo cáo TSP tháng</h3><p>Tổng hợp active shop, shop mới, GMV và tình trạng authorization.</p><button class="btn btn-sm" data-report="Báo cáo TSP tháng">Sử dụng mẫu</button></article><article class="report-card"><span class="kpi-icon soft-green">♙</span><h3>Hiệu suất nhân sự</h3><p>Xếp hạng và đánh giá nhân sự theo barem được BOD phê duyệt.</p><button class="btn btn-sm" data-report="Báo cáo hiệu suất nhân sự">Sử dụng mẫu</button></article><article class="report-card"><span class="kpi-icon soft-purple">↗</span><h3>KPI & OKR</h3><p>Tiến độ mục tiêu, dự báo cuối kỳ và khoảng thiếu hụt cần xử lý.</p><button class="btn btn-sm" data-report="Báo cáo KPI & OKR">Sử dụng mẫu</button></article><article class="report-card"><span class="kpi-icon soft-orange">◉</span><h3>Policy Impact</h3><p>Tóm tắt chính sách mới và ảnh hưởng tới vận hành, API và KPI.</p><button class="btn btn-sm" data-report="Báo cáo tác động chính sách">Sử dụng mẫu</button></article></section>
+  <section class="grid grid-3 mt-16"><article class="card card-pad"><div class="card-title">Thiết lập báo cáo</div><div class="card-desc">Chọn kỳ báo cáo và phạm vi dữ liệu.</div><div class="field mt-16"><label>Kỳ báo cáo</label><select class="select"><option>Tháng 8/2026</option><option>Quý III/2026</option></select></div><div class="field mt-16"><label>Phạm vi</label><select class="select"><option>Toàn bộ Partner Team</option><option>Team A</option><option>Team B</option><option>Team C</option></select></div><div class="field mt-16"><label>Ghi chú cho AI</label><textarea class="textarea">Tập trung vào khoảng thiếu KPI, shop có nguy cơ rời và đề xuất hành động.</textarea></div><button class="btn btn-dark mt-16" data-toast="AI đã cập nhật nội dung báo cáo demo">✦ Tạo lại bằng AI</button></article><article class="report-preview span-2"><div class="report-cover"><h2 id="reportTitle">Báo cáo TSP tháng 8/2026</h2><div class="report-meta">GoMax OS • Dữ liệu demo • Cập nhật 05/08/2026</div></div><div class="report-kpis"><div class="report-kpi"><span>Active shop</span><strong>286</strong></div><div class="report-kpi"><span>Shop mới</span><strong>42</strong></div><div class="report-kpi"><span>GMV tháng</span><strong>12,8 tỷ</strong></div><div class="report-kpi"><span>Đạt KPI</span><strong>84%</strong></div></div><div class="report-section"><h3>Xu hướng GMV</h3><div id="reportChart" class="chart-wrap small"></div></div><div class="report-section"><h3>AI Executive Summary</h3><p class="muted">GMV và active shop tiếp tục tăng, tuy nhiên tốc độ add shop hiện chưa đủ để chắc chắn đạt target nền tảng cuối kỳ. Nên tập trung tăng lead cho Team B và triển khai danh sách retention riêng cho Team C.</p></div></article></section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

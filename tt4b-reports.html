@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Tạo và quản lý báo cáo TT4B.">
+  <title>Báo cáo — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-reports">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Báo cáo</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Reporting workspace</span><h1>Báo cáo TT4B</h1><p>Tạo báo cáo có thể kiểm chứng từ dữ liệu BC, tài khoản, Barem BOD, AAP và hiệu suất.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã mở thư viện mẫu báo cáo">▤ Thư viện mẫu</button><button class="btn btn-dark" type="button" data-toast="Đã lưu mẫu báo cáo hiện tại">☆ Lưu mẫu mới</button></div>
+        </div>
+
+        <div class="tt-report-builder">
+          <aside class="tt-panel tt-report-controls">
+            <div class="tt-panel-head"><div><h2>Tạo báo cáo</h2><p>Chọn phạm vi và định dạng đầu ra</p></div></div>
+            <div class="tt-panel-body">
+              <div class="tt-report-type-list" role="radiogroup" aria-label="Loại báo cáo">
+                <label class="active"><input type="radio" name="reportType" value="bod" checked><i>◫</i><span><strong>Báo cáo BOD</strong><small>Tổng hợp KPI và dự báo</small></span></label>
+                <label><input type="radio" name="reportType" value="bc"><i>◇</i><span><strong>Business Center</strong><small>Kết nối, spend và KPI</small></span></label>
+                <label><input type="radio" name="reportType" value="accounts"><i>▦</i><span><strong>Tài khoản quảng cáo</strong><small>Spend và trạng thái</small></span></label>
+                <label><input type="radio" name="reportType" value="spend"><i>↗</i><span><strong>Báo cáo chi tiêu</strong><small>Actual đến Confirmed</small></span></label>
+                <label><input type="radio" name="reportType" value="performance"><i>◎</i><span><strong>Hiệu suất</strong><small>Cá nhân và đội nhóm</small></span></label>
+                <label><input type="radio" name="reportType" value="aap"><i>◉</i><span><strong>Chương trình AAP</strong><small>Điều kiện và kết quả</small></span></label>
+                <label><input type="radio" name="reportType" value="reconciliation"><i>✓</i><span><strong>Đối soát cuối tháng</strong><small>Kết quả đã xác nhận</small></span></label>
+                <label><input type="radio" name="reportType" value="issues"><i>!</i><span><strong>Tài khoản cần xử lý</strong><small>Không spend, gần KPI</small></span></label>
+              </div>
+              <div class="tt-report-filters">
+                <label class="tt-field"><span>Kỳ báo cáo</span><select class="select" name="period"><option>Tháng 08/2026</option><option>Tháng 07/2026</option><option>7 ngày gần nhất</option><option>Khoảng tùy chỉnh</option></select></label>
+                <div class="tt-grid tt-grid-2"><label class="tt-field"><span>Từ ngày</span><input class="input" type="date" value="2026-08-01"></label><label class="tt-field"><span>Đến ngày</span><input class="input" type="date" value="2026-08-31"></label></div>
+                <label class="tt-field"><span>Business Center</span><select class="select" name="bc"><option value="">Tất cả 6 BC</option><option value="BC-GMX-001">Stellar Commerce Asia</option><option value="BC-GMX-002">Aurora Brand Network</option><option value="BC-GMX-003">Vertex SEA Commerce</option></select></label>
+                <label class="tt-field"><span>Nhân sự</span><select class="select" name="staff"><option value="">Tất cả 8 nhân sự</option><option value="STF-001">Minh Trần</option><option value="STF-002">Hoàng Nam</option><option value="STF-003">Thu Hà</option></select></label>
+                <label class="tt-field"><span>Team</span><select class="select" name="team"><option value="">Tất cả 3 team</option><option value="TEAM-NORTH">TT4B North</option><option value="TEAM-CENTRAL">TT4B Central</option><option value="TEAM-SOUTH">TT4B South</option></select></label>
+                <label class="tt-field"><span>Chương trình AAP</span><select class="select" name="program"><option value="">Tất cả chương trình</option><option value="AAP-GROWTH-08">Tăng trưởng tài khoản mới</option><option value="AAP-SPEND-08">Thúc đẩy chi tiêu tháng 08</option><option value="AAP-REACT-08">Tái kích hoạt tài khoản</option></select></label>
+                <label class="tt-field"><span>Trạng thái tài khoản</span><select class="select" name="accountStatus"><option>Tất cả trạng thái</option><option>Đang hoạt động</option><option>Không chi tiêu</option><option>Bị hạn chế</option><option>Lỗi đồng bộ</option></select></label>
+              </div>
+              <label class="tt-check"><input type="checkbox" checked><span>Dùng AI viết nhận định và đề xuất hành động</span></label>
+              <button class="btn btn-dark tt-block-btn" id="ttGenerateReport" type="button">✦ Tạo báo cáo</button>
+            </div>
+          </aside>
+
+          <section class="tt-panel tt-report-workspace">
+            <div class="tt-panel-head"><div><h2>Xem trước báo cáo</h2><p>Báo cáo BOD · Tháng 08/2026 · cập nhật 14:30</p></div><div class="tt-head-actions"><button class="btn btn-sm" type="button" data-tt-report-copy>⧉ Sao chép</button><button class="btn btn-sm" type="button" data-toast="Đang tạo file Excel">⇩ Excel</button><button class="btn btn-dark btn-sm" type="button" data-toast="Đang tạo file PDF">⇩ PDF</button></div></div>
+            <div class="tt-panel-body"><article class="tt-report-preview" id="ttReportOutput">
+              <header class="tt-report-cover"><div><span>GOMAX · TT4B</span><h2>Báo cáo hiệu suất BOD</h2><p>Tháng 08/2026 · TT4B Performance Management</p></div><span class="tt-badge info">Bản xem trước</span></header>
+              <section><h3>1. Tổng quan</h3><p>TT4B hiện quản lý 6 Business Center và 30 tài khoản quảng cáo. Eligible Spend đạt 7,02 tỷ đồng, tương đương 76,4% mục tiêu BOD tháng.</p><div class="tt-report-kpis"><div><span>Actual Spend</span><strong>7,59 tỷ</strong></div><div><span>Eligible Spend</span><strong>7,02 tỷ</strong></div><div><span>Confirmed Spend</span><strong>6,56 tỷ</strong></div><div><span>Dự báo</span><strong>43,55 tỷ</strong></div></div></section>
+              <section><h3>2. Kết quả chính</h3><ul><li>4/6 Business Center đang hoạt động ổn định; Kinetic và Orion cần xử lý kết nối hoặc quyền.</li><li>24/30 tài khoản đang phát sinh chi tiêu; 2 tài khoản gần đạt mốc AAP.</li><li>8 nhân sự thuộc 3 team đang được tính KPI theo cùng Barem v2.</li></ul></section>
+              <section><h3>3. So sánh với mục tiêu</h3><div class="tt-report-progress"><div><span>Eligible Spend / KPI BOD</span><strong>7,02 / 9,20 tỷ</strong></div><div class="progress"><span style="width:76.4%;background:#4eb982"></span></div><small>Còn thiếu 2,18 tỷ; mức cần đạt trung bình 83,7 triệu/ngày trong 26 ngày còn lại.</small></div></section>
+              <section><h3>4. Vấn đề và đề xuất hành động</h3><ol><li>Khôi phục kết nối Kinetic Growth Hub và cấp lại quyền Orion Cross-border.</li><li>Ưu tiên 2 tài khoản đang gần mốc AAP nhưng vẫn bảo đảm điều kiện chương trình.</li><li>Đối soát 341 triệu Attributed Spend đang chờ Leader xác nhận.</li></ol></section>
+              <footer><strong>Nguồn dữ liệu</strong><span>6 Business Center · 30 Ad Accounts · Barem BOD 08/2026 v2 · 4 AAP Programs</span><span>Cập nhật lần cuối: 14:30 ngày 05/08/2026</span></footer>
+            </article></div>
+          </section>
+        </div>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Lịch sử báo cáo</h2><p>Báo cáo đã tạo được lưu kèm bộ lọc và nguồn dữ liệu tại thời điểm tạo</p></div><label class="tt-search"><span>⌕</span><input class="input" placeholder="Tìm báo cáo…"></label></div>
+          <div class="tt-panel-body"><div class="tt-table-wrap"><table class="tt-table" aria-label="Lịch sử báo cáo"><thead><tr><th>Tên báo cáo</th><th>Loại</th><th>Kỳ dữ liệu</th><th>Phạm vi</th><th>Người tạo</th><th>Thời gian</th><th>Nguồn / Version</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="ttReportHistory"></tbody></table></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

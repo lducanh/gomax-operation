@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Hiệu suất cá nhân và đội nhóm trong TT4B.">
+  <title>Hiệu suất — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-performance">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Hiệu suất</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Confirmed performance</span><h1>Hiệu suất TT4B</h1><p>Kết quả được tính từ spend đã xác nhận, phân bổ nhân sự, Barem BOD v2 và chương trình AAP.</p></div>
+          <div class="tt-head-actions"><select class="select" aria-label="Kỳ KPI"><option>Tháng 08/2026 · Đang chạy</option><option>Tháng 07/2026 · Đã khóa</option></select><button class="btn" type="button" data-toast="Đang tính lại hiệu suất từ dữ liệu đã xác nhận">↻ Tính lại KPI</button><button class="btn btn-dark" type="button" data-toast="Đã mở màn hình đối soát">✓ Đối soát</button></div>
+        </div>
+
+        <section class="tt-kpis tt-kpis-8" aria-label="Chỉ số hiệu suất">
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">KPI đội nhóm</span><span class="tt-tooltip" title="Tổng target theo Barem BOD v2">?</span></div><div class="tt-kpi-value">9,2 tỷ ₫</div><div class="tt-kpi-foot"><span class="tt-trend neutral">—</span><span>mục tiêu tháng</span></div></article>
+          <article class="tt-kpi tt-kpi-primary"><div class="tt-kpi-head"><span class="tt-kpi-label">Hoàn thành hiện tại</span><span class="tt-tooltip" title="Confirmed Spend trên mục tiêu">?</span></div><div class="tt-kpi-value">71,3%</div><div class="tt-kpi-foot"><span class="tt-trend up">MTD</span><span>đến 05/08</span></div></article>
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">Dự báo cuối tháng</span><span class="tt-tooltip" title="Dự báo tuyến tính theo tốc độ hiện tại">?</span></div><div class="tt-kpi-value">40,67 tỷ ₫</div><div class="tt-kpi-foot"><span class="tt-trend up">Dự báo tuyến tính</span><span>5/31 ngày</span></div></article>
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">Nhân sự đạt KPI</span><span class="tt-tooltip" title="Từ 80% tiến độ theo thời gian trở lên">?</span></div><div class="tt-kpi-value">5/8</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 1 người</span><span>so với T07</span></div></article>
+          <article class="tt-kpi tt-kpi-warning"><div class="tt-kpi-head"><span class="tt-kpi-label">Chưa đạt KPI</span><span class="tt-tooltip" title="Thấp hơn pacing mục tiêu">?</span></div><div class="tt-kpi-value">3</div><div class="tt-kpi-foot"><span class="tt-trend down">2 cần chú ý</span><span>1 nguy cơ</span></div></article>
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">TK đóng góp</span><span class="tt-tooltip" title="Tài khoản có Attributed Spend">?</span></div><div class="tt-kpi-value">24</div><div class="tt-kpi-foot"><span class="tt-trend up">80%</span><span>danh mục</span></div></article>
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">Gần đạt mốc AAP</span><span class="tt-tooltip" title="Khoảng thiếu tối đa 10%">?</span></div><div class="tt-kpi-value">5</div><div class="tt-kpi-foot"><span class="tt-trend up">Cơ hội</span><span>620 triệu còn thiếu</span></div></article>
+          <article class="tt-kpi"><div class="tt-kpi-head"><span class="tt-kpi-label">Confirmed Spend</span><span class="tt-tooltip" title="Chi tiêu đã được Leader xác nhận">?</span></div><div class="tt-kpi-value">6,56 tỷ ₫</div><div class="tt-kpi-foot"><span class="tt-trend up">93,4%</span><span>Eligible Spend</span></div></article>
+        </section>
+
+        <div class="tt-grid tt-grid-3 mt-16">
+          <section class="tt-panel tt-span-2">
+            <div class="tt-panel-head"><div><h2 id="ttPerformanceTitle">Tiến độ theo team</h2><p>Confirmed Spend so với target · phần trăm hoàn thành</p></div><div class="tt-tabs"><button class="tt-tab active" type="button" data-tt-performance-view="team">Theo team</button><button class="tt-tab" type="button" data-tt-performance-view="bc">Theo BC</button><button class="tt-tab" type="button" data-tt-performance-view="aap">Theo AAP</button></div></div>
+            <div class="tt-panel-body"><div class="tt-chart tt-chart-lg" id="ttPerformanceChart" aria-label="Biểu đồ hiệu suất"></div></div>
+          </section>
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Dự báo KPI</h2><p id="ttForecastPeriod">26 ngày còn lại trong kỳ</p></div><span class="tt-badge success">Khả năng đạt cao</span></div>
+            <div class="tt-panel-body"><div class="tt-forecast-card"><div class="tt-progress-ring small" style="--value:71.3"><div><strong>71,3%</strong><span>hiện tại</span></div></div><dl><div><dt>Thời gian đã qua</dt><dd>16,1%</dd></div><div><dt>Trung bình/ngày</dt><dd>1,31 tỷ ₫</dd></div><div><dt>Cần đạt/ngày</dt><dd>101,5 triệu ₫</dd></div><div><dt>Dự báo cuối tháng</dt><dd class="good">40,67 tỷ ₫</dd></div><div><dt>Khoảng vượt dự kiến</dt><dd class="good">+31,47 tỷ ₫</dd></div></dl></div></div>
+          </section>
+        </div>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Hiệu suất cá nhân</h2><p>8 nhân sự · dữ liệu cập nhật 14:30 ngày 05/08/2026</p></div><button class="btn btn-sm" type="button" data-toast="Đã xuất báo cáo hiệu suất cá nhân">⇩ Xuất Excel</button></div>
+          <div class="tt-panel-body">
+            <div class="tt-toolbar"><label class="tt-search"><span>⌕</span><input class="input" placeholder="Tìm nhân sự…"></label><div class="tt-filters"><select class="select"><option>Tất cả team</option><option>TT4B Enterprise</option><option>TT4B Growth</option><option>TT4B Cross-border</option></select><select class="select"><option>Tất cả xếp loại</option><option>Xuất sắc</option><option>Tốt</option><option>Đạt</option><option>Cần cải thiện</option></select><select class="select"><option>Tất cả dự báo</option><option>Khả năng đạt cao</option><option>Đúng tiến độ</option><option>Cần chú ý</option><option>Nguy cơ không đạt</option></select></div></div>
+            <div class="tt-table-wrap"><table class="tt-table tt-table-wide" aria-label="Hiệu suất cá nhân"><thead><tr><th>Nhân sự</th><th>Vị trí / Team</th><th>BC</th><th>Tài khoản</th><th>Actual</th><th>Eligible</th><th>Attributed</th><th>Confirmed</th><th>Mục tiêu</th><th>Hoàn thành</th><th>Điểm KPI</th><th>Xếp loại</th><th>Thưởng dự kiến</th><th>Dự báo</th><th>Cảnh báo</th><th>Chi tiết</th></tr></thead><tbody id="ttPerformanceRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <div class="tt-grid tt-grid-2 mt-16">
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Hiệu suất theo chương trình</h2><p>Đóng góp từ các tài khoản AAP</p></div><a class="btn btn-sm" href="tt4b-aap.html">Thư viện AAP</a></div>
+            <div class="tt-panel-body"><div class="tt-program-performance" id="ttProgramPerformance"><div><span><strong>Tăng trưởng tài khoản mới</strong><small>Đang tải dữ liệu đối soát…</small></span><b>—</b><i><em style="width:0%"></em></i></div></div></div>
+          </section>
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Rủi ro và cơ hội</h2><p>Ưu tiên hành động trong 48 giờ tới</p></div><span class="tt-badge warning">6 đề xuất</span></div>
+            <div class="tt-panel-body"><div class="tt-alert-list compact" id="ttPerformanceRisks"><article class="tt-alert-item info"><i>i</i><div><strong>Đang đối soát dữ liệu</strong><p>Rủi ro và cơ hội sẽ được cập nhật từ state hiện tại.</p></div></article></div></div>
+          </section>
+        </div>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Workflow chốt KPI tháng 08/2026</h2><p>Mọi thao tác duyệt đều lưu người thực hiện, thời gian, ghi chú và trạng thái trước/sau.</p></div><span class="tt-badge info">Chờ đối soát</span></div>
+          <div class="tt-panel-body"><div class="tt-workflow" id="ttWorkflow"></div><div class="tt-workflow-actions"><button class="btn" type="button" data-tt-workflow-return>← Trả lại bước trước</button><label class="tt-field"><span>Ghi chú duyệt</span><input class="input" placeholder="Nhập ghi chú trước khi chuyển bước…"></label><button class="btn btn-dark" id="ttWorkflowNext" type="button">Xác nhận và chuyển bước →</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

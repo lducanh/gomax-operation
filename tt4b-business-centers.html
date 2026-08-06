@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Quản lý Business Center trong TT4B Performance Management.">
+  <title>Business Center — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-bc">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Business Center</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Nguồn dữ liệu gốc</span><h1>Business Center</h1><p>Quản lý kết nối, quyền truy cập, tài khoản quảng cáo và đóng góp KPI của từng BC.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã xuất 6 Business Center ra CSV">⇩ Xuất CSV</button><button class="btn" type="button" data-tt-sync>↻ Sync tất cả</button><button class="btn btn-dark" id="ttAddBc" type="button">＋ Thêm Business Center</button></div>
+        </div>
+
+        <section class="tt-grid tt-grid-4" aria-label="Tổng hợp Business Center">
+          <article class="tt-mini-kpi"><span>Tổng BC</span><strong>6</strong><small class="good">4 đang hoạt động</small></article>
+          <article class="tt-mini-kpi"><span>Tổng Actual Spend</span><strong>7,59 tỷ</strong><small class="good">+12,4% MoM</small></article>
+          <article class="tt-mini-kpi"><span>Eligible Spend</span><strong>7,02 tỷ</strong><small>92,5% actual</small></article>
+          <article class="tt-mini-kpi"><span>Cảnh báo kết nối</span><strong>2</strong><small class="bad">Kinetic · Orion</small></article>
+        </section>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Danh sách Business Center</h2><p>6 BC · 30 tài khoản quảng cáo · đồng bộ gần nhất lúc 14:30</p></div><div class="tt-view-actions"><button class="btn btn-sm active" type="button" aria-label="Dạng bảng">☷ Bảng</button><button class="btn btn-sm" type="button" data-toast="Đã chuyển sang chế độ xem card">▦ Card</button></div></div>
+          <div class="tt-panel-body">
+            <div class="tt-toolbar">
+              <label class="tt-search"><span>⌕</span><input class="input" id="ttBcSearch" placeholder="Tìm tên hoặc BC ID…" autocomplete="off"></label>
+              <div class="tt-filters">
+                <select class="select" id="ttBcStatus" aria-label="Trạng thái kết nối"><option value="">Tất cả trạng thái</option><option value="active">Hoạt động</option><option value="connecting">Đang kết nối</option><option value="error">Lỗi đồng bộ</option><option value="lost">Mất quyền truy cập</option><option value="paused">Tạm dừng</option><option value="disconnected">Đã ngắt kết nối</option></select>
+                <select class="select" aria-label="Người phụ trách"><option>Tất cả phụ trách</option><option>Minh Trần</option><option>Hà Nguyễn</option><option>Tuấn Lê</option></select>
+                <select class="select" aria-label="Thị trường"><option>Tất cả thị trường</option><option>Việt Nam</option><option>Đông Nam Á</option><option>Thái Lan</option><option>Hoa Kỳ</option></select>
+                <select class="select" aria-label="KPI"><option>Mọi mức KPI</option><option>≥ 100%</option><option>80–99%</option><option>&lt; 80%</option></select>
+                <button class="btn btn-sm" type="button" data-toast="Đã mở bộ lọc nâng cao">☷ Bộ lọc</button>
+              </div>
+            </div>
+            <div class="tt-active-filters"><span>Tháng 08/2026 <button type="button" aria-label="Xóa bộ lọc">×</button></span><button type="button" data-toast="Đã xóa toàn bộ bộ lọc">Xóa tất cả</button></div>
+            <div class="tt-table-wrap">
+              <table class="tt-table" aria-label="Danh sách Business Center">
+                <thead><tr><th>Tên Business Center</th><th>BC ID</th><th>Chủ sở hữu</th><th>Quyền GoMax</th><th>Thị trường</th><th>Tài khoản</th><th>Có spend</th><th>Actual Spend</th><th>Eligible Spend</th><th>KPI tháng</th><th>Hoàn thành</th><th>Phụ trách</th><th>Kết nối</th><th>Sync cuối</th><th>Cảnh báo</th><th>Thao tác</th></tr></thead>
+                <tbody id="ttBcRows"></tbody>
+              </table>
+            </div>
+            <div class="pagination"><span>Hiển thị 1–6 trên 6 Business Center</span><div class="page-buttons"><button class="page-btn" type="button" disabled>‹</button><button class="page-btn active" type="button">1</button><button class="page-btn" type="button" disabled>›</button></div></div>
+          </div>
+        </section>
+
+        <div class="tt-grid tt-grid-3 mt-16">
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Tình trạng kết nối</h2><p>Kiểm tra chất lượng nguồn dữ liệu</p></div></div><div class="tt-panel-body"><div class="tt-metric-list" id="ttConnectionSummary"><div><span><i class="tt-dot success"></i>Hoạt động</span><strong>4 BC</strong></div><div><span><i class="tt-dot danger"></i>Lỗi kết nối / quyền</span><strong>2 BC</strong></div><div><span><i class="tt-dot warning"></i>Cần xử lý</span><strong>Kinetic · Orion</strong></div></div></div></section>
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Phân bổ thị trường</h2><p>Business Center theo phạm vi vận hành</p></div></div><div class="tt-panel-body"><div class="tt-metric-list"><div><span>Việt Nam</span><strong>3 BC · 4,48 tỷ</strong></div><div><span>Đông Nam Á</span><strong>2 BC · 2,91 tỷ</strong></div><div><span>Hoa Kỳ</span><strong>1 BC · 1,36 tỷ</strong></div></div></div></section>
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Đồng bộ gần đây</h2><p>Trạng thái theo batch</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở lịch sử đồng bộ">Lịch sử</button></div><div class="tt-panel-body"><div class="tt-sync-compact" id="ttBcSyncSummary"><span class="tt-badge warning">Cảnh báo</span><strong>100 bản ghi snapshot</strong><small>14:30 · 05/08/2026 · dữ liệu 5 ngày</small><span class="tt-badge danger">2 lỗi</span><p>Kinetic Growth Hub lỗi API · Orion Cross-border mất quyền truy cập.</p></div></div></section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop tt-modal-backdrop" id="ttBcModal" aria-hidden="true">
+    <div class="modal tt-modal" role="dialog" aria-modal="true" aria-labelledby="ttBcModalTitle">
+      <div class="modal-header tt-modal-head"><div><span class="tt-eyebrow">Kết nối dữ liệu</span><h2 id="ttBcModalTitle">Thêm Business Center</h2><p>Nhập thông tin BC hoặc mô phỏng kết nối TikTok Business.</p></div><button class="modal-close" type="button" data-modal-close aria-label="Đóng">×</button></div>
+      <form id="ttBcForm" novalidate>
+        <div class="tt-form-grid">
+          <label class="tt-field span-2"><span>Tên Business Center <b>*</b></span><input class="input" name="bcName" placeholder="Ví dụ: Stellar Commerce Asia" required></label>
+          <label class="tt-field"><span>BC ID <b>*</b></span><input class="input" name="bcId" inputmode="numeric" placeholder="7284 1092 8612" required></label>
+          <label class="tt-field"><span>Chủ sở hữu <b>*</b></span><input class="input" name="owner" placeholder="Tên doanh nghiệp" required></label>
+          <label class="tt-field"><span>Loại BC</span><select class="select" name="bcType"><option>Agency Business Center</option><option>Client Business Center</option><option>Partner Business Center</option></select></label>
+          <label class="tt-field"><span>Loại quyền GoMax</span><select class="select" name="permission"><option>Admin</option><option>Operator</option><option>Analyst</option></select></label>
+          <label class="tt-field"><span>Thị trường <b>*</b></span><select class="select" name="market" required><option value="Vietnam">Việt Nam</option><option value="SEA">Đông Nam Á</option><option value="Thailand">Thái Lan</option><option value="US">Hoa Kỳ</option></select></label>
+          <label class="tt-field"><span>Múi giờ</span><select class="select" name="timezone"><option>GMT+07:00 · Asia/Ho_Chi_Minh</option><option>GMT+08:00 · Asia/Singapore</option><option>GMT-05:00 · America/New_York</option></select></label>
+          <label class="tt-field"><span>Tiền tệ mặc định</span><select class="select" name="currency"><option>VND · Việt Nam Đồng</option><option>USD · US Dollar</option><option>THB · Thai Baht</option><option>SGD · Singapore Dollar</option></select></label>
+          <label class="tt-field"><span>Người phụ trách <b>*</b></span><select class="select" name="managerId" required><option value="minh">Minh Trần</option><option value="ha">Hà Nguyễn</option><option value="tuan">Tuấn Lê</option><option value="linh">Linh Phạm</option></select></label>
+          <label class="tt-field"><span>Team phụ trách <b>*</b></span><select class="select" name="teamId" required><option value="enterprise">TT4B Enterprise</option><option value="growth">TT4B Growth</option><option value="crossborder">TT4B Cross-border</option></select></label>
+          <label class="tt-field"><span>Ngày bắt đầu quản lý</span><input class="input" name="startDate" type="date" value="2026-08-05"></label>
+          <label class="tt-field"><span>Phương thức kết nối</span><select class="select" name="connection"><option>TikTok Business API · Demo</option><option>Nhập CSV thủ công</option><option>Google Sheet</option></select></label>
+          <label class="tt-field"><span>Trạng thái</span><select class="select" name="status"><option value="connecting">Đang kết nối</option><option value="active">Hoạt động</option><option value="paused">Tạm dừng</option></select></label>
+          <label class="tt-field span-2"><span>Ghi chú</span><textarea class="textarea" name="notes" placeholder="Phạm vi phụ trách, lưu ý về quyền hoặc dữ liệu…"></textarea></label>
+        </div>
+        <div class="tt-connection-note"><span>ⓘ</span><p><strong>Chế độ demo:</strong> hệ thống sẽ mô phỏng xác thực, tạo BC và một bản ghi Audit Log; không gửi dữ liệu ra TikTok.</p></div>
+        <div class="tt-form-actions"><button class="btn" type="button" data-modal-close>Hủy</button><button class="btn" type="button" data-toast="Đang kiểm tra BC ID…">Kiểm tra kết nối</button><button class="btn btn-dark" id="ttSaveBc" type="button">Lưu Business Center</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Tổng quan — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="overview">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <section class="grid grid-2">
+    <article class="card hero">
+      <span class="eyebrow">✦ GoMax Intelligence Workspace</span>
+      <h1>GoMax OS</h1>
+      <div class="gradient-text">Vận hành thông minh với AI</div>
+      <p>Quản lý dữ liệu shop, chính sách TikTok, barem BOD, KPI/OKR và hiệu suất nhân sự trên một không gian vận hành thống nhất.</p>
+      <div class="banner-actions"><a class="btn btn-dark" href="ai-assistant.html">✦ Mở AI Assistant</a><a class="btn" href="reports.html">Tạo báo cáo</a></div>
+      <div class="hero-orb">AI</div>
+    </article>
+    <article class="card card-pad">
+      <div class="card-header"><div><div class="card-title">Tăng trưởng GMV & Shop Active</div><div class="card-desc">Dữ liệu demo trong 12 tháng</div></div><select class="select"><option>12 tháng qua</option></select></div>
+      <div id="overviewGrowth" class="chart-wrap"></div>
+    </article>
+  </section>
+
+  <section class="grid grid-6 mt-16">
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-blue">▦</span>Active Shops</div><div class="kpi-value">286</div><div class="kpi-delta">↑ 12% so với T11</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-green">＋</span>Shop mới tháng này</div><div class="kpi-value">42</div><div class="kpi-delta">↑ 31% so với T11</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-purple">◉</span>GMV tháng</div><div class="kpi-value">12,8 tỷ</div><div class="kpi-delta">↑ 18% so với T11</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-orange">◎</span>Tỷ lệ đạt KPI</div><div class="kpi-value">84%</div><div class="kpi-delta">↑ 7% so với T11</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-cyan">♙</span>Nhân sự vượt target</div><div class="kpi-value">9/14</div><div class="kpi-delta">↑ 2 người</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-pink">↗</span>Dự báo cuối tháng</div><div class="kpi-value">+11,5%</div><div class="kpi-delta">↑ 2,6% so với dự báo</div></article>
+  </section>
+
+  <section class="grid grid-3 mt-16">
+    <article class="card card-pad span-2"><div class="card-header"><div><div class="card-title">Cơ cấu shop theo ngành</div><div class="card-desc">Phân bổ 286 active shop</div></div><a class="btn btn-sm" href="shops-team.html">Xem danh sách</a></div><div id="industryDonut"></div></article>
+    <article class="card card-pad"><div class="card-header"><div><div class="card-title">GMV theo team</div><div class="card-desc">Đơn vị: tỷ đồng</div></div></div><div id="teamBars" class="chart-wrap small"></div></article>
+  </section>
+
+  <section class="card card-pad mt-16">
+    <div class="card-header"><div><div class="card-title">Hiệu suất theo team</div><div class="card-desc">Tiến độ KPI, GMV và shop mới trong tháng</div></div><a class="btn btn-sm" href="shops-team.html">Chi tiết nhân sự</a></div>
+    <div class="team-summary">
+      <article class="team-card"><strong>Team A</strong><div class="team-score">92%</div><div class="progress"><span style="width:92%;background:#6478ff"></span></div><div class="progress-meta"><span>GMV 5,2 tỷ</span><span>18 shop mới</span></div><span class="badge badge-green" style="margin-top:12px">Vượt tiến độ</span></article>
+      <article class="team-card"><strong>Team B</strong><div class="team-score">78%</div><div class="progress"><span style="width:78%;background:#4eb982"></span></div><div class="progress-meta"><span>GMV 4,1 tỷ</span><span>14 shop mới</span></div><span class="badge badge-orange" style="margin-top:12px">Gần đạt KPI</span></article>
+      <article class="team-card"><strong>Team C</strong><div class="team-score">65%</div><div class="progress"><span style="width:65%;background:#9a6ee8"></span></div><div class="progress-meta"><span>GMV 3,5 tỷ</span><span>10 shop mới</span></div><span class="badge badge-red" style="margin-top:12px">Cần cải thiện</span></article>
+    </div>
+  </section>
+
+  <section class="card card-pad mt-16">
+    <div class="card-header"><div><div class="card-title">4 module cốt lõi của TSP</div><div class="card-desc">Dữ liệu, barem, chính sách và KPI/OKR trên một luồng quản trị thống nhất</div></div></div>
+    <div class="module-cards">
+      <article class="module-card"><span class="kpi-icon soft-blue">▤</span><h3>Data Hub</h3><p>Đồng bộ, làm sạch và quản lý dữ liệu raw từ TikTok Partner.</p><a href="data-hub.html">Mở module →</a></article>
+      <article class="module-card"><span class="kpi-icon soft-green">◎</span><h3>Barem BOD</h3><p>Thiết lập trọng số, quy chuẩn và ngưỡng đánh giá nội bộ.</p><a href="scorecard.html">Mở module →</a></article>
+      <article class="module-card"><span class="kpi-icon soft-pink">♪</span><h3>TikTok Policy</h3><p>Quản lý chính sách nền tảng làm cơ sở xây dựng KPI.</p><a href="policies.html">Mở module →</a></article>
+      <article class="module-card"><span class="kpi-icon soft-purple">↗</span><h3>KPI / OKR AI</h3><p>AI đề xuất target dựa trên năng lực thực tế và chính sách.</p><a href="kpi-okr.html">Mở module →</a></article>
+    </div>
+  </section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+GoMax OS Demo — QA Report
+Date: 2026-08-05
+
+Scope
+- 26 HTML pages across TSP, Operations and TT4B.
+- Runtime tested at desktop 1440×1000 and mobile 390×844.
+- 52 page/viewport checks through headless Chrome DevTools Protocol.
+
+PASS — 26/26 pages loaded without JavaScript or console errors.
+PASS — No broken internal links, missing local assets, duplicate IDs or missing label targets.
+PASS — No page-level horizontal overflow at either viewport.
+PASS — All runtime table rows match their declared header column count.
+PASS — All visible chart containers render content; chart targets are present.
+PASS — Both sidebars collapse and expand on desktop.
+PASS — Mobile navigation opens both sidebar levels and closes by backdrop, menu selection or Escape.
+PASS — TSP GMV/Shop Active chart uses separate axes and correct tooltip units.
+PASS — TSP KPI allocation preserves the requested gross target, including zero.
+PASS — Operations KPI, risk filter, Kanban, payments and charts reconcile with the 8-project dataset.
+PASS — TT4B snapshots stop at 05/08/2026 and use a consistent 31-day month.
+PASS — TT4B target is reconciled to 9.2 billion VND across BC, team, staff and Barem.
+PASS — TT4B qualification, sync result, workflow actions and report actions are connected.
+PASS — TT4B account filters for Business Center, staff and AAP program return the expected rows.
+
+Notes
+- All business data is illustrative/demo data.
+- SVG icons and charts are self-contained; the demo does not require a CDN.

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Barem BOD — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="scorecard">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>Barem BOD</h1><p>Thiết lập bộ tiêu chuẩn nội bộ để đánh giá nhân sự, đảm bảo KPI không chỉ dựa vào số lượng shop mới mà còn phản ánh chất lượng và giá trị tạo ra.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã lưu bản nháp barem">Lưu bản nháp</button><button class="btn btn-dark" data-toast="Barem demo đã được gửi phê duyệt">Gửi BOD phê duyệt</button></div></div>
+  <section class="score-grid">
+    <article class="card card-pad"><div class="card-header"><div><div class="card-title">Cấu hình barem tháng 8/2026</div><div class="card-desc">Tổng trọng số cần bằng 100%</div></div><div><strong id="weightTotal">100%</strong></div></div>
+      <div class="score-form"><div class="field"><label>Tên barem</label><input class="input" value="Barem Partner Team — T8/2026"></div><div class="field"><label>Đối tượng áp dụng</label><select class="select"><option>Partner Executive</option><option>Team Leader</option></select></div><div class="field"><label>Ngày bắt đầu</label><input class="input" type="date" value="2026-08-01"></div><div class="field"><label>Ngày kết thúc</label><input class="input" type="date" value="2026-08-31"></div></div>
+      <div class="weight-list mt-22"><div class="weight-row"><label>Shop mới đủ điều kiện</label><div class="weight-input"><input data-weight="add" type="number" value="30" min="0" max="100"><span>%</span></div></div><div class="weight-row"><label>Retention / Active shop</label><div class="weight-input"><input data-weight="retention" type="number" value="25" min="0" max="100"><span>%</span></div></div><div class="weight-row"><label>GMV danh mục phụ trách</label><div class="weight-input"><input data-weight="gmv" type="number" value="25" min="0" max="100"><span>%</span></div></div><div class="weight-row"><label>Tăng trưởng GMV</label><div class="weight-input"><input data-weight="growth" type="number" value="10" min="0" max="100"><span>%</span></div></div><div class="weight-row"><label>Chất lượng dữ liệu & chăm sóc</label><div class="weight-input"><input data-weight="quality" type="number" value="10" min="0" max="100"><span>%</span></div></div></div>
+    </article>
+    <article class="card card-pad"><div class="card-header"><div><div class="card-title">Mô phỏng điểm nhân sự</div><div class="card-desc">Nguyễn Minh • dữ liệu demo tháng hiện tại</div></div><span class="badge badge-blue">Preview</span></div><div class="score-preview"><div id="scoreRing" class="score-ring"><div class="score-ring-inner"><strong id="scoreValue">91</strong><span id="scoreStatus">Xuất sắc</span></div></div><div class="score-breakdown"><div class="score-line"><div>Shop mới <div class="mini-progress"><span style="width:86%"></span></div></div><b>86</b></div><div class="score-line"><div>Retention <div class="mini-progress"><span style="width:91%"></span></div></div><b>91</b></div><div class="score-line"><div>GMV <div class="mini-progress"><span style="width:78%"></span></div></div><b>78</b></div><div class="score-line"><div>Tăng trưởng <div class="mini-progress"><span style="width:82%"></span></div></div><b>82</b></div><div class="score-line"><div>Chất lượng dữ liệu <div class="mini-progress"><span style="width:94%"></span></div></div><b>94</b></div></div></div><div class="recommendation mt-22"><h3>AI nhận xét</h3><p>Nhân sự có chất lượng dữ liệu và retention tốt. Cần tăng GMV trung bình/shop để cải thiện điểm tổng hợp trong kỳ tiếp theo.</p></div></article>
+  </section>
+  <section class="card card-pad mt-16"><div class="card-header"><div><div class="card-title">Ngưỡng xếp loại</div><div class="card-desc">Có thể điều chỉnh theo từng vị trí hoặc từng quý</div></div></div><div class="grid grid-4"><div class="report-card"><span class="badge badge-green">Xuất sắc</span><h3>≥ 90 điểm</h3><p>Vượt chuẩn ở đa số tiêu chí, có thể nhận target cao hơn.</p></div><div class="report-card"><span class="badge badge-blue">Đạt tốt</span><h3>80–89 điểm</h3><p>Hoàn thành tốt, còn dư địa tối ưu một số chỉ số.</p></div><div class="report-card"><span class="badge badge-orange">Đạt</span><h3>70–79 điểm</h3><p>Đạt ngưỡng tối thiểu nhưng cần kế hoạch cải thiện.</p></div><div class="report-card"><span class="badge badge-red">Cần cải thiện</span><h3>&lt; 70 điểm</h3><p>Cần được hỗ trợ, điều chỉnh lead hoặc kế hoạch chăm sóc.</p></div></div></section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

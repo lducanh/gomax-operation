@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>TikTok Policy Center — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="policies">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>TikTok Policy Center</h1><p>Quản lý chính sách, target và điều kiện nền tảng. Đây là lớp dữ liệu nền để AI đề xuất KPI/OKR và cảnh báo rủi ro.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã mở trình upload tài liệu demo">＋ Upload tài liệu</button><button class="btn btn-dark" data-toast="AI đã quét chính sách demo">✦ AI bóc tách chính sách</button></div></div>
+  <section class="grid grid-4"><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-blue">◉</span>Tổng chính sách</div><div class="kpi-value">38</div><div class="kpi-delta">5 chính sách mới</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-green">✓</span>Đang áp dụng</div><div class="kpi-value">21</div><div class="kpi-delta">Đã gắn KPI</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-orange">!</span>Cần rà soát</div><div class="kpi-value">6</div><div class="kpi-delta down">2 chính sách sắp hiệu lực</div></article><article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-purple">↗</span>KPI liên kết</div><div class="kpi-value">14</div><div class="kpi-delta">3 KPI do AI đề xuất</div></article></section>
+  <section class="grid grid-3 mt-16"><article class="card card-pad span-2"><div class="card-header"><div><div class="card-title">Thư viện chính sách</div><div class="card-desc">Nhấp vào từng chính sách để xem chi tiết</div></div></div><div class="filters"><input id="policySearch" class="input" placeholder="Tìm theo tên, nhóm hoặc nội dung..."><div class="filter-spacer"></div><div class="tabs"><button class="tab active" data-policy-tab="Tất cả">Tất cả</button><button class="tab" data-policy-tab="Đang áp dụng">Đang áp dụng</button><button class="tab" data-policy-tab="Cần rà soát">Cần rà soát</button></div></div><div id="policyList" class="policy-list"></div></article><article class="card card-pad"><div class="card-title">AI Policy Insight</div><div class="card-desc">Tóm tắt tác động dựa trên dữ liệu demo.</div><div class="recommendation mt-16"><h3>Target Active Shop</h3><p>Để đạt target 320 shop cuối tháng, GoMax cần bổ sung ròng 34 shop. Khi tính churn dự kiến, số shop cần add thực tế cao hơn.</p></div><div class="recommendation mt-16"><h3>API Migration</h3><p>Cần lập kế hoạch kiểm tra Affiliate API cũ trước thời điểm sunset trong tài liệu cập nhật.</p></div><a class="btn btn-dark mt-16" href="kpi-okr.html">Đưa vào KPI Engine</a></article></section>
+</div>
+<div class="modal-backdrop" id="policyModal"><div class="modal"><div class="modal-header"><h2 id="policyModalTitle">Chi tiết chính sách</h2><button class="modal-close" data-modal-close>×</button></div><div class="modal-body" id="policyModalBody"></div></div></div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Data Hub — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="data">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>Data Hub</h1><p>Dữ liệu raw được đồng bộ từ TikTok Partner API, làm sạch và chuyển thành các bảng quản lý dùng chung cho toàn hệ thống.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã tạo tác vụ đồng bộ demo">↻ Đồng bộ ngay</button><button class="btn btn-dark" data-toast="Đã xuất file CSV demo">⇩ Xuất dữ liệu</button></div></div>
+  <section class="grid grid-4">
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-blue">▤</span>Nguồn dữ liệu</div><div class="kpi-value">6</div><div class="kpi-delta">5 nguồn đang hoạt động</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-green">✓</span>Chất lượng dữ liệu</div><div class="kpi-value">96,2%</div><div class="kpi-delta">↑ 1,8% trong 30 ngày</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-purple">↻</span>Bản ghi hôm nay</div><div class="kpi-value">24,6K</div><div class="kpi-delta">Orders chiếm 74%</div></article>
+    <article class="card kpi-card"><div class="kpi-label"><span class="kpi-icon soft-orange">!</span>Cần đối soát</div><div class="kpi-value">2</div><div class="kpi-delta down">Finance & Policy</div></article>
+  </section>
+  <section class="grid grid-3 mt-16"><article class="card card-pad span-2"><div class="card-header"><div><div class="card-title">Khối lượng dữ liệu đồng bộ</div><div class="card-desc">Đơn vị demo: nghìn bản ghi</div></div></div><div id="syncChart" class="chart-wrap"></div></article><article class="card card-pad"><div class="card-title">Quy trình chuẩn hóa</div><div class="card-desc">Dữ liệu được kiểm tra trước khi đưa sang lớp KPI và AI.</div><div class="policy-list" style="margin-top:16px"><div class="policy-item"><div><h3>1. Ingestion</h3><p>Nhận API, webhook và dữ liệu nhập tay.</p></div><span class="badge badge-green">Live</span></div><div class="policy-item"><div><h3>2. Cleaning</h3><p>Khử trùng, chuẩn hóa shop và nhân sự.</p></div><span class="badge badge-green">Live</span></div><div class="policy-item"><div><h3>3. Validation</h3><p>Đối soát Orders, Analytics và Finance.</p></div><span class="badge badge-orange">Review</span></div></div></article></section>
+  <section class="card card-pad mt-16"><div class="card-header"><div><div class="card-title">Danh sách nguồn dữ liệu</div><div class="card-desc">Theo dõi trạng thái đồng bộ và chất lượng dữ liệu</div></div><div class="card-actions"><select class="select"><option>Tất cả nguồn</option><option>TikTok API</option><option>Nội bộ</option></select></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Tập dữ liệu</th><th>Nguồn</th><th>Quy mô</th><th>Cập nhật</th><th>Trạng thái</th><th>Chất lượng</th></tr></thead><tbody id="sourceRows"></tbody></table></div></section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

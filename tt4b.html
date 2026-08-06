@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="TT4B Performance Management — tổng quan Business Center, chi tiêu và KPI.">
+  <title>Tổng quan TT4B — GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-overview">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Tổng quan</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">TT4B Performance Management</span><h1>Tổng quan TT4B</h1><p>Giám sát Business Center, chi tiêu quảng cáo và tiến độ KPI tháng 08/2026.</p></div>
+          <div class="tt-head-actions"><select class="select" id="ttSpendRange" aria-label="Khoảng thời gian"><option value="current">Tháng 08/2026</option><option value="previous">Tháng 07/2026</option><option value="30">30 ngày gần nhất</option><option value="7">7 ngày gần nhất</option></select><button class="btn" type="button" data-toast="Đã lưu bộ lọc Tổng quan">☆ Lưu bộ lọc</button><button class="btn btn-dark" type="button" data-tt-sync>↻ Đồng bộ dữ liệu</button></div>
+        </div>
+
+        <section class="tt-kpis" aria-label="Chỉ số tổng quan">
+          <article class="tt-kpi" tabindex="0" data-tt-filter="bc-all"><div class="tt-kpi-head"><span class="tt-kpi-label">Tổng Business Center</span><span class="tt-tooltip" title="Tất cả BC GoMax đang quản lý">?</span></div><div class="tt-kpi-value" data-tt-metric="bc-total">6</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 1 BC</span><span>so với T07</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="bc-active"><div class="tt-kpi-head"><span class="tt-kpi-label">BC đang hoạt động</span><span class="tt-tooltip" title="BC kết nối và đồng bộ ổn định">?</span></div><div class="tt-kpi-value" data-tt-metric="bc-active">4</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 20%</span><span>so với T07</span></div></article>
+          <article class="tt-kpi tt-kpi-risk" tabindex="0" data-tt-filter="bc-error"><div class="tt-kpi-head"><span class="tt-kpi-label">BC lỗi đồng bộ</span><span class="tt-tooltip" title="BC mất kết nối hoặc lỗi đồng bộ">?</span></div><div class="tt-kpi-value" data-tt-metric="bc-error">2</div><div class="tt-kpi-foot"><span class="tt-trend down">↑ 1 lỗi</span><span>cần xử lý</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="accounts-all"><div class="tt-kpi-head"><span class="tt-kpi-label">Tài khoản quảng cáo</span><span class="tt-tooltip" title="Tổng advertiser thuộc 6 BC">?</span></div><div class="tt-kpi-value" data-tt-metric="account-total">30</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 4 TK</span><span>so với T07</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="accounts-spending"><div class="tt-kpi-head"><span class="tt-kpi-label">Đang phát sinh chi tiêu</span><span class="tt-tooltip" title="Có Actual Spend trong 24 giờ qua">?</span></div><div class="tt-kpi-value" data-tt-metric="account-spending">24</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 9,1%</span><span>so với T07</span></div></article>
+          <article class="tt-kpi tt-kpi-warning" tabindex="0" data-tt-filter="accounts-zero"><div class="tt-kpi-head"><span class="tt-kpi-label">Không phát sinh chi tiêu</span><span class="tt-tooltip" title="Không ghi nhận spend trong ít nhất 3 ngày">?</span></div><div class="tt-kpi-value" data-tt-metric="account-no-spend">6</div><div class="tt-kpi-foot"><span class="tt-trend down">↑ 2 TK</span><span>cần rà soát</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="actual-spend"><div class="tt-kpi-head"><span class="tt-kpi-label">Actual Spend tháng</span><span class="tt-tooltip" title="Chi tiêu thực tế đồng bộ từ nguồn">?</span></div><div class="tt-kpi-value" data-tt-metric="actual-spend">7,59 tỷ</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 12,4%</span><span>so với T07</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="eligible-spend"><div class="tt-kpi-head"><span class="tt-kpi-label">Eligible Spend</span><span class="tt-tooltip" title="Chi tiêu đủ điều kiện theo Barem BOD và AAP">?</span></div><div class="tt-kpi-value" data-tt-metric="eligible-spend">7,02 tỷ</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 10,8%</span><span>theo Actual Spend</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="bod-target"><div class="tt-kpi-head"><span class="tt-kpi-label">Mục tiêu BOD</span><span class="tt-tooltip" title="Target Eligible Spend trong barem tháng">?</span></div><div class="tt-kpi-value" data-tt-metric="bod-target">9,2 tỷ</div><div class="tt-kpi-foot"><span class="tt-trend neutral">— Ổn định</span><span>Version 2</span></div></article>
+          <article class="tt-kpi tt-kpi-primary" tabindex="0" data-tt-filter="kpi-progress"><div class="tt-kpi-head"><span class="tt-kpi-label">Hoàn thành KPI</span><span class="tt-tooltip" title="Eligible Spend chia mục tiêu BOD">?</span></div><div class="tt-kpi-value" data-tt-metric="kpi-rate">76,4%</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 6,2 điểm</span><span>đúng pacing</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="forecast"><div class="tt-kpi-head"><span class="tt-kpi-label">Dự báo cuối tháng</span><span class="tt-tooltip" title="Dự báo tuyến tính từ tốc độ chi tiêu hiện tại">?</span></div><div class="tt-kpi-value" data-tt-metric="forecast">43,55 tỷ</div><div class="tt-kpi-foot"><span class="tt-trend up">Dự báo tuyến tính</span><span>cuối kỳ</span></div></article>
+          <article class="tt-kpi" tabindex="0" data-tt-filter="staff"><div class="tt-kpi-head"><span class="tt-kpi-label">Nhân sự tính KPI</span><span class="tt-tooltip" title="Nhân sự có phân bổ tài khoản hợp lệ">?</span></div><div class="tt-kpi-value" data-tt-metric="staff-total">8</div><div class="tt-kpi-foot"><span class="tt-trend up">↑ 1 người</span><span>3 team</span></div></article>
+        </section>
+
+        <div class="tt-layout mt-16">
+          <div class="tt-layout-main">
+            <section class="tt-panel">
+              <div class="tt-panel-head"><div><h2>Chi tiêu và KPI pacing</h2><p>Actual Spend, Eligible Spend và tiến độ cần đạt theo ngày · triệu đồng</p></div><div class="tt-tabs" role="tablist"><button class="tt-tab" type="button" data-tt-range="7" aria-selected="false">7 ngày</button><button class="tt-tab" type="button" data-tt-range="30" aria-selected="false">30 ngày</button><button class="tt-tab active" type="button" data-tt-range="current" aria-selected="true">Tháng này</button><button class="tt-tab" type="button" data-tt-range="previous" aria-selected="false">Tháng trước</button></div></div>
+              <div class="tt-panel-body"><div class="tt-chart tt-chart-lg" id="ttSpendChart" aria-label="Biểu đồ chi tiêu theo ngày"></div></div>
+            </section>
+            <div class="tt-grid tt-grid-2 mt-16">
+              <section class="tt-panel"><div class="tt-panel-head"><div><h2>Hoàn thành KPI</h2><p>Khoảng cách tới mục tiêu BOD</p></div><span class="tt-badge success">Khả năng đạt cao</span></div><div class="tt-panel-body"><div class="tt-kpi-progress"><div class="tt-progress-ring" style="--value:76.4"><div><strong>76,4%</strong><span>đã đạt</span></div></div><div class="tt-progress-detail"><div><span>Mục tiêu</span><strong>9,2 tỷ</strong></div><div><span>Hiện tại</span><strong>7,02 tỷ</strong></div><div><span>Dự báo</span><strong>43,55 tỷ</strong></div><div><span>Còn thiếu</span><strong>2,18 tỷ</strong></div></div></div></div></section>
+              <section class="tt-panel"><div class="tt-panel-head"><div><h2>Phân bổ chi tiêu</h2><p>Eligible Spend theo Business Center</p></div><select class="select" aria-label="Nhóm phân bổ"><option>Business Center</option><option>Nhân sự</option><option>Đội nhóm</option><option>Thị trường</option><option>Chương trình AAP</option></select></div><div class="tt-panel-body"><div class="tt-horizontal-bars"><div><span>Stellar Commerce Asia</span><i><b style="width:100%"></b></i><strong>1,54 tỷ</strong></div><div><span>Aurora Brand Network</span><i><b style="width:88%"></b></i><strong>1,36 tỷ</strong></div><div><span>Vertex SEA Commerce</span><i><b style="width:79%"></b></i><strong>1,22 tỷ</strong></div><div><span>Nova D2C Portfolio</span><i><b style="width:70%"></b></i><strong>1,08 tỷ</strong></div><div><span>Kinetic Growth Hub</span><i><b style="width:62%"></b></i><strong>0,96 tỷ</strong></div><div><span>Orion Cross-border</span><i><b style="width:55%"></b></i><strong>0,85 tỷ</strong></div></div></div></section>
+            </div>
+            <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Tình trạng tài khoản quảng cáo</h2><p>Phân loại 30 tài khoản theo trạng thái hiện tại</p></div><a class="btn btn-sm" href="tt4b-ad-accounts.html">Xem tất cả tài khoản</a></div><div class="tt-panel-body"><div class="tt-status-distribution"><div class="tt-donut" style="--a:60;--b:20;--c:13;--d:4;--e:3"><strong>30</strong><span>tài khoản</span></div><div class="tt-status-legend"><div><i class="success"></i><span>Đang hoạt động</span><strong>18</strong></div><div><i class="warning"></i><span>Không chi tiêu</span><strong>6</strong></div><div><i class="danger"></i><span>Bị hạn chế</span><strong>4</strong></div><div><i class="info"></i><span>Lỗi đồng bộ</span><strong>1</strong></div><div><i class="neutral"></i><span>Mất quyền truy cập</span><strong>1</strong></div></div></div></div></section>
+          </div>
+          <aside class="tt-layout-side">
+            <section class="tt-panel"><div class="tt-panel-head"><div><h2>Cảnh báo cần xử lý</h2><p>Ưu tiên theo mức độ ảnh hưởng</p></div><span class="tt-badge danger">8 cảnh báo</span></div><div class="tt-alert-list" id="ttAlertList"></div><div class="tt-panel-footer"><button class="btn btn-sm" type="button" data-toast="Đã đánh dấu các cảnh báo đã xem">Đánh dấu đã xem</button></div></section>
+            <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Business Center</h2><p>Đóng góp Eligible Spend</p></div><a href="tt4b-business-centers.html" class="btn btn-sm">Quản lý</a></div><div class="tt-panel-body" id="ttBcSummary"></div></section>
+            <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Nhịp độ tháng</h2><p>Cập nhật 14:30 · 05/08/2026</p></div></div><div class="tt-panel-body"><div class="tt-pacing"><div><span>Thời gian đã qua</span><strong>16%</strong></div><div class="progress"><span style="width:16%;background:#64748b"></span></div><div><span>Tiến độ KPI</span><strong>76,4%</strong></div><div class="progress"><span style="width:76.4%;background:#4eb982"></span></div><small>Cần trung bình <strong>83,7 triệu/ngày</strong> trong 26 ngày còn lại.</small></div></div></section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

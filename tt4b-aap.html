@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Thư viện chương trình AAP theo tháng của TT4B.">
+  <title>Chương trình AAP — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-aap">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Chương trình AAP</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">AAP Program Library</span><h1>Chương trình AAP</h1><p>Lưu trữ chính sách gốc, dữ liệu cấu trúc, điều kiện và chương trình áp dụng theo từng tháng.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã mở màn hình so sánh chương trình">⇄ So sánh chương trình</button><button class="btn" type="button" data-toast="AI đã sẵn sàng bóc tách tài liệu demo">✦ AI bóc tách</button><button class="btn btn-dark" id="ttCreateAap" type="button">＋ Tạo chương trình</button></div>
+        </div>
+
+        <section class="tt-grid tt-grid-4" aria-label="Tổng hợp AAP">
+          <article class="tt-mini-kpi"><span>Chương trình tháng 08</span><strong>3</strong><small>2 đang áp dụng</small></article>
+          <article class="tt-mini-kpi"><span>Tài liệu nguồn</span><strong>8</strong><small>3 Text · 2 PDF · 2 Excel · 1 Word</small></article>
+          <article class="tt-mini-kpi"><span>Tài khoản đủ điều kiện</span><strong>3</strong><small class="good">Đã áp dụng gate phê duyệt</small></article>
+          <article class="tt-mini-kpi"><span>Chờ phê duyệt</span><strong>1</strong><small class="warn">Tái kích hoạt tài khoản</small></article>
+        </section>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Thư viện theo tháng</h2><p>Nội dung gốc luôn được lưu nguyên vẹn khi AI đề xuất dữ liệu cấu trúc</p></div><div class="tt-filters"><label class="tt-search"><span>⌕</span><input class="input" placeholder="Tìm chương trình hoặc mã…"></label><select class="select"><option>2026</option><option>2025</option></select><select class="select"><option>Tất cả trạng thái</option><option>Đang áp dụng</option><option>Chờ duyệt</option><option>Hết hạn</option></select></div></div>
+          <div class="tt-panel-body"><div class="tt-aap-timeline" id="ttAapTimeline"></div></div>
+        </section>
+
+        <div class="tt-grid tt-grid-2 mt-16">
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Điều kiện chương trình đang áp dụng</h2><p>Tăng trưởng tài khoản mới · AAP-GR-0826</p></div><span class="tt-badge success">Đã duyệt</span></div>
+            <div class="tt-panel-body">
+              <div class="tt-condition-grid"><div><span>Thời gian</span><strong>01–31/08/2026</strong></div><div><span>Thị trường</span><strong>Việt Nam</strong></div><div><span>Đối tượng</span><strong>Tài khoản mới dưới 90 ngày</strong></div><div><span>Spend tối thiểu</span><strong>350 triệu</strong></div></div>
+              <div class="tt-tier-list"><div><span>Mốc áp dụng</span><strong>350 triệu</strong><i>→</i><b>Thưởng 1,5% Eligible Spend</b></div></div>
+              <div class="tt-exclusion"><strong>Điều kiện loại trừ</strong><p>Tài khoản bị hạn chế trên 3 ngày, thiếu xác nhận nguồn hoặc thuộc ngành hàng không hỗ trợ.</p></div>
+            </div>
+          </section>
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Tài liệu chương trình</h2><p>2 tài liệu · nội dung gốc được bảo toàn</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở khu vực thêm tài liệu">＋ Thêm tài liệu</button></div>
+            <div class="tt-panel-body"><div class="tt-doc-list"><article class="tt-doc-item"><i>TXT</i><div><strong>Thông báo chính</strong><span>Text · v1 · Nguyễn Anh</span></div><span class="tt-badge success">Đã duyệt</span></article><article class="tt-doc-item"><i>PDF</i><div><strong>FAQ chương trình</strong><span>PDF · v2 · Minh Trần</span></div><span class="tt-badge info">Đã bóc tách</span></article></div></div>
+          </section>
+        </div>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>So sánh thay đổi</h2><p>Tăng trưởng tài khoản mới · Version 1 → Version 2</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở bản so sánh đầy đủ">Xem toàn bộ thay đổi</button></div>
+          <div class="tt-panel-body"><div class="tt-compare-grid"><div><span>Thuộc tính</span><strong>Version 1</strong><strong>Version 2</strong></div><div><span>Spend tối thiểu</span><del>350 triệu</del><ins>300 triệu</ins></div><div><span>Mức thưởng mốc 2</span><del>2,0%</del><ins>2,2%</ins></div><div><span>Thời gian ghi nhận</span><del>01–28/08</del><ins>01–31/08</ins></div><div><span>Loại trừ</span><del>Hạn chế trên 1 ngày</del><ins>Hạn chế trên 3 ngày</ins></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop tt-modal-backdrop" id="ttAapModal" aria-hidden="true">
+    <div class="modal tt-modal tt-modal-wide" role="dialog" aria-modal="true" aria-labelledby="ttAapModalTitle">
+      <div class="modal-header tt-modal-head"><div><span class="tt-eyebrow">AAP Program</span><h2 id="ttAapModalTitle">Tạo chương trình AAP</h2><p>Tạo chương trình, thêm tài liệu gốc và cấu trúc điều kiện để đưa vào Rule Engine.</p></div><button class="modal-close" type="button" data-modal-close aria-label="Đóng">×</button></div>
+      <form id="ttAapForm" novalidate>
+        <div class="tt-form-grid">
+          <label class="tt-field span-2"><span>Tên chương trình <b>*</b></span><input class="input" name="programName" placeholder="Ví dụ: Tăng trưởng tài khoản mới" required></label>
+          <label class="tt-field"><span>Mã chương trình <b>*</b></span><input class="input" name="programCode" placeholder="AAP-0926-GB" required></label>
+          <label class="tt-field"><span>Tháng áp dụng <b>*</b></span><input class="input" name="month" type="month" value="2026-09" required></label>
+          <label class="tt-field"><span>Ngày bắt đầu</span><input class="input" name="startDate" type="date" value="2026-09-01"></label>
+          <label class="tt-field"><span>Ngày kết thúc</span><input class="input" name="endDate" type="date" value="2026-09-30"></label>
+          <label class="tt-field"><span>Thị trường <b>*</b></span><select class="select" name="market" required><option value="Vietnam">Việt Nam</option><option value="SEA">Đông Nam Á</option><option value="Thailand">Thái Lan</option><option value="US">Hoa Kỳ</option></select></label>
+          <label class="tt-field"><span>Đối tượng áp dụng</span><select class="select" name="audience"><option>Tất cả advertiser active</option><option>Tài khoản mới</option><option>Tài khoản hiện hữu</option><option>Theo danh sách chỉ định</option></select></label>
+          <label class="tt-field"><span>Loại tài khoản</span><select class="select" name="accountType"><option>Tất cả loại tài khoản</option><option>Agency</option><option>Direct</option><option>Cross-border</option></select></label>
+          <label class="tt-field"><span>Business Center áp dụng</span><select class="select" name="bc"><option>Tất cả 6 BC</option><option>Stellar Commerce Asia</option><option>Aurora Brand Network</option><option>Vertex SEA Commerce</option></select></label>
+          <label class="tt-field"><span>Nhân sự phụ trách</span><select class="select" name="manager"><option>Hà Nguyễn</option><option>Minh Trần</option><option>Tuấn Lê</option></select></label>
+          <label class="tt-field"><span>Trạng thái</span><select class="select" name="status"><option value="draft">Nháp</option><option value="review">Chờ duyệt</option><option value="active">Đang áp dụng</option></select></label>
+          <label class="tt-field span-2"><span>Ghi chú</span><textarea class="textarea" name="notes" placeholder="Mục tiêu và lưu ý của chương trình…"></textarea></label>
+        </div>
+
+        <section class="tt-document-builder">
+          <div class="tt-rule-builder-head"><div><h3>Tài liệu chương trình</h3><p>Thêm nhiều nguồn. AI chỉ đề xuất bóc tách và cần người dùng duyệt.</p></div><button class="btn btn-sm" type="button" data-toast="Đã thêm một tài liệu trống">＋ Thêm tài liệu</button></div>
+          <div class="tt-doc-input-tabs"><button class="tt-tab active" type="button" data-tt-doc-source="Text">Paste text</button><button class="tt-tab" type="button" data-tt-doc-source="PDF">Upload PDF</button><button class="tt-tab" type="button" data-tt-doc-source="Word">Upload Word</button><button class="tt-tab" type="button" data-tt-doc-source="Excel">Upload Excel</button><button class="tt-tab" type="button" data-tt-doc-source="Link">Thêm link</button><input type="hidden" name="documentType" value="Text"></div>
+          <label class="tt-field"><span>Tên tài liệu</span><input class="input" name="documentName" value="Thông báo chính"></label>
+          <label class="tt-field"><span>Nội dung gốc <b>*</b></span><textarea class="textarea tt-source-text" name="sourceText" placeholder="Dán nguyên văn nội dung chương trình tại đây…" required></textarea></label>
+        </section>
+
+        <section class="tt-structured-fields"><div class="tt-rule-builder-head"><div><h3>Dữ liệu cấu trúc đề xuất</h3><p>Kiểm tra kỹ trước khi dùng để đánh giá KPI.</p></div><button class="btn btn-sm" type="button" data-toast="AI đã đề xuất điều kiện từ nội dung nguồn">✦ AI đề xuất</button></div><div class="tt-form-grid"><label class="tt-field"><span>Spend tối thiểu <b>*</b></span><input class="input" name="minSpend" type="number" min="1" value="300000000" required></label><label class="tt-field"><span>Thời gian ghi nhận</span><input class="input" name="recognitionPeriod" placeholder="01/09–30/09/2026"></label><label class="tt-field"><span>Mốc chi tiêu</span><input class="input" name="spendMilestones" placeholder="300tr, 500tr, 800tr"></label><label class="tt-field"><span>Mốc thưởng <b>*</b></span><input class="input" name="reward" value="1,5% Eligible Spend" required></label><label class="tt-field span-2"><span>Điều kiện loại trừ</span><textarea class="textarea" name="exclusions" placeholder="Tài khoản hạn chế, ngành hàng loại trừ…"></textarea></label></div></section>
+        <div class="tt-form-actions"><button class="btn" type="button" data-modal-close>Hủy</button><button class="btn" type="button" data-toast="Đã lưu chương trình vào bản nháp">Lưu nháp</button><button class="btn btn-dark" id="ttSaveAap" type="button">Tạo chương trình</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

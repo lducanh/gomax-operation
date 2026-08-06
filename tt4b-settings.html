@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Cấu hình đồng bộ, phân quyền và Audit Log TT4B.">
+  <title>Cấu hình — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-settings">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Cấu hình</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Administration</span><h1>Cấu hình TT4B</h1><p>Quản lý kết nối dữ liệu, lịch đồng bộ, quy tắc xử lý, quyền truy cập và nhật ký hệ thống.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã kiểm tra cấu hình: không phát hiện xung đột">✓ Kiểm tra cấu hình</button><button class="btn btn-dark" type="button" data-toast="Đã lưu các thay đổi cấu hình">Lưu thay đổi</button></div>
+        </div>
+
+        <div class="tt-settings-tabs" role="tablist"><button class="active" type="button">Đồng bộ dữ liệu</button><button type="button">Quy tắc xử lý</button><button type="button">Phân quyền</button><button type="button">Thông báo</button><button type="button">Audit Log</button></div>
+
+        <div class="tt-settings-layout mt-16">
+          <div class="tt-settings-main">
+            <section class="tt-panel">
+              <div class="tt-panel-head"><div><h2>Nguồn dữ liệu và kết nối</h2><p>Môi trường demo mô phỏng TikTok Business API và các trạng thái kết nối</p></div><button class="btn btn-dark" id="ttSyncNow" type="button">↻ Đồng bộ ngay</button></div>
+              <div class="tt-panel-body"><div class="tt-connector-list">
+                <article class="tt-connector"><div class="tt-connector-icon">♪</div><div><strong>TikTok Business API</strong><span>6 Business Center · 30 Ad Accounts</span></div><span class="tt-badge success">Đã kết nối</span><button class="btn btn-sm" type="button" data-toast="Đã mở cấu hình TikTok Business API">Cấu hình</button></article>
+                <article class="tt-connector"><div class="tt-connector-icon">GS</div><div><strong>Google Sheet · Đối soát</strong><span>TT4B_Reconciliation_Aug_2026</span></div><span class="tt-badge success">Đã kết nối</span><button class="btn btn-sm" type="button" data-toast="Đã mở cấu hình Google Sheet">Cấu hình</button></article>
+                <article class="tt-connector"><div class="tt-connector-icon">CSV</div><div><strong>Nhập dữ liệu thủ công</strong><span>Spend adjustment và dữ liệu bổ sung</span></div><span class="tt-badge neutral">Sẵn sàng</span><button class="btn btn-sm" type="button" data-toast="Đã mở trình nhập CSV">Nhập file</button></article>
+              </div></div>
+            </section>
+
+            <div class="tt-grid tt-grid-2 mt-16">
+              <section class="tt-panel"><div class="tt-panel-head"><div><h2>Lịch đồng bộ</h2><p>Asia/Ho_Chi_Minh · GMT+07:00</p></div><label class="tt-switch"><input type="checkbox" checked><span></span></label></div><div class="tt-panel-body"><div class="tt-form-stack"><label class="tt-field"><span>Tần suất</span><select class="select"><option>Mỗi 2 giờ</option><option>Mỗi giờ</option><option>Mỗi 6 giờ</option><option>Hằng ngày</option></select></label><div class="tt-grid tt-grid-2"><label class="tt-field"><span>Giờ bắt đầu</span><input class="input" type="time" value="00:30"></label><label class="tt-field"><span>Khoảng lookback</span><select class="select"><option>3 ngày gần nhất</option><option>7 ngày gần nhất</option><option>30 ngày gần nhất</option></select></label></div><label class="tt-check"><input type="checkbox" checked><span>Tự động thử lại tối đa 3 lần khi lỗi</span></label><label class="tt-check"><input type="checkbox" checked><span>Gửi cảnh báo nếu chậm đồng bộ trên 4 giờ</span></label></div></div></section>
+              <section class="tt-panel"><div class="tt-panel-head"><div><h2>Quy tắc dữ liệu</h2><p>Kiểm soát quality trước khi tính KPI</p></div><span class="tt-badge info">5 rule active</span></div><div class="tt-panel-body"><div class="tt-setting-list"><label><span><strong>Phát hiện snapshot trùng</strong><small>Giữ bản ghi mới nhất theo account + date</small></span><input type="checkbox" checked></label><label><span><strong>Cảnh báo mất quyền</strong><small>Đưa tài khoản vào trạng thái cần xử lý</small></span><input type="checkbox" checked></label><label><span><strong>Ngăn phân bổ vượt 100%</strong><small>Trừ Admin dùng chế độ theo vai trò độc lập</small></span><input type="checkbox" checked></label><label><span><strong>Yêu cầu xác nhận Eligible Spend</strong><small>Trước khi chuyển sang Confirmed Spend</small></span><input type="checkbox" checked></label></div></div></section>
+            </div>
+
+            <section class="tt-panel mt-16">
+              <div class="tt-panel-head"><div><h2>Lịch sử đồng bộ</h2><p>Batch gần nhất và kết quả xử lý dữ liệu</p></div><div class="tt-filters"><select class="select"><option>Tất cả nguồn</option><option>TikTok Business API</option><option>Google Sheet</option><option>CSV</option></select><select class="select"><option>7 ngày gần nhất</option><option>30 ngày gần nhất</option></select></div></div>
+              <div class="tt-panel-body"><div class="tt-sync-log" id="ttSyncLog" aria-live="polite"></div></div>
+            </section>
+          </div>
+
+          <aside class="tt-settings-side">
+            <section class="tt-panel"><div class="tt-panel-head"><div><h2>Sức khỏe dữ liệu</h2><p>Cập nhật 14:30</p></div><span class="tt-badge success">96,8%</span></div><div class="tt-panel-body"><div class="tt-health-score"><div class="tt-progress-ring small" style="--value:96.8"><div><strong>96,8</strong><span>quality score</span></div></div><div class="tt-metric-list"><div><span>Đầy đủ snapshot</span><strong>98,2%</strong></div><div><span>Dữ liệu hợp lệ</span><strong>97,4%</strong></div><div><span>Phân bổ đầy đủ</span><strong>93,3%</strong></div></div></div></div></section>
+            <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Trạng thái hệ thống</h2><p>Dịch vụ TT4B nội bộ</p></div></div><div class="tt-panel-body"><div class="tt-service-list"><div><i class="success"></i><span><strong>TT4BSyncService</strong><small>Đang hoạt động</small></span><b>99,9%</b></div><div><i class="success"></i><span><strong>BaremEngine</strong><small>v2.3.0 · Healthy</small></span><b>42 ms</b></div><div><i class="success"></i><span><strong>PerformanceService</strong><small>Đồng bộ 14:31</small></span><b>Ready</b></div><div><i class="warning"></i><span><strong>AIContextService</strong><small>1 nguồn partial</small></span><b>96%</b></div></div></div></section>
+            <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Lưu trữ</h2><p>Snapshot và tài liệu AAP</p></div></div><div class="tt-panel-body"><div class="tt-storage"><div><span>Đã sử dụng</span><strong>3,8 GB / 20 GB</strong></div><div class="progress"><span style="width:19%;background:#6478ff"></span></div><small>1.240 snapshot · 8 tài liệu · 124 audit events</small></div></div></section>
+          </aside>
+        </div>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Audit Log</h2><p>Lịch sử không thể chỉnh sửa cho các thay đổi dữ liệu quan trọng</p></div><div class="tt-filters"><label class="tt-search"><span>⌕</span><input class="input" placeholder="Tìm người dùng hoặc đối tượng…"></label><select class="select"><option>Tất cả hành động</option><option>Đồng bộ</option><option>Phân bổ</option><option>Barem</option><option>AAP</option><option>Duyệt KPI</option><option>Khóa kỳ</option></select><button class="btn btn-sm" type="button" data-toast="Đã xuất Audit Log ra CSV">⇩ Export</button></div></div>
+          <div class="tt-panel-body"><div class="tt-table-wrap"><table class="tt-table" aria-label="Audit Log"><thead><tr><th>Thời gian</th><th>Người thao tác</th><th>Hành động</th><th>Đối tượng</th><th>Giá trị cũ</th><th>Giá trị mới</th><th>Lý do</th><th>IP / Thiết bị</th></tr></thead><tbody id="ttAuditRows"></tbody></table></div><div class="pagination"><span>Hiển thị 1–10 trên 124 sự kiện</span><div class="page-buttons"><button class="page-btn" type="button" disabled>‹</button><button class="page-btn active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button><button class="page-btn" type="button">›</button></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

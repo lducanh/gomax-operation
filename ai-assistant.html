@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>AI Assistant — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="ai">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="chat-page"><aside class="chat-history"><button class="btn btn-dark new-chat" data-toast="Đã tạo cuộc trò chuyện mới">＋ Cuộc trò chuyện mới</button><input class="input chat-search" placeholder="Tìm cuộc trò chuyện..."><div class="nav-section">Hôm nay</div><div class="history-item active">Tổng quan hiệu suất team</div><div class="history-item">Shop nào giảm GMV mạnh?</div><div class="history-item">Đề xuất KPI tháng sau</div><div class="nav-section">Gần đây</div><div class="history-item">Tóm tắt chính sách TikTok</div><div class="history-item">Báo cáo BOD tuần 31</div></aside><section class="chat-main"><div class="chat-messages" id="chatMessages"><div class="message"><div class="message-avatar">AI</div><div class="message-body"><h4>Xin chào, tôi là GoMax AI Performance Assistant.</h4>Tôi có thể truy vấn dữ liệu demo từ Data Hub, Barem BOD, TikTok Policy và KPI/OKR Engine để trả lời câu hỏi về shop, GMV, nhân sự và target.</div></div><div class="quick-prompts"><button class="quick-prompt" data-prompt="Tổng quan hiệu suất các team tháng này">Hiệu suất các team</button><button class="quick-prompt" data-prompt="Tháng này đã add được bao nhiêu shop mới?">Shop mới tháng này</button><button class="quick-prompt" data-prompt="Phân tích GMV tháng hiện tại">Phân tích GMV</button><button class="quick-prompt" data-prompt="Đề xuất target KPI cho team">Đề xuất KPI</button><button class="quick-prompt" data-prompt="Tóm tắt chính sách TikTok cần chú ý">Chính sách TikTok</button></div><div class="message message-user"><div class="message-body">Tổng quan hiệu suất các team tháng này thế nào?</div></div><div class="message"><div class="message-avatar">AI</div><div class="message-body"><h4>Tổng quan hiệu suất tháng 8</h4><ul><li><strong>Team A:</strong> 92% KPI, GMV 5,2 tỷ, retention tốt.</li><li><strong>Team B:</strong> 78% KPI, cần tăng tốc add shop.</li><li><strong>Team C:</strong> 65% KPI, cần ưu tiên giữ shop giảm GMV.</li></ul><strong>Khuyến nghị:</strong> chuyển thêm lead cho Team B và tạo playbook retention cho Team C.</div></div></div><div class="chat-composer"><div class="composer-inner"><textarea id="chatQuestion" placeholder="Hỏi GoMax OS về dữ liệu, KPI, chính sách hoặc hiệu suất..."></textarea><div class="composer-actions"><span class="composer-note">AI sử dụng dữ liệu demo trong hệ thống. Cần kiểm tra trước khi ra quyết định.</span><button class="btn btn-dark" id="sendChat">Gửi ↗</button></div></div></div></section></div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Danh sách tài khoản quảng cáo TT4B và dữ liệu chi tiêu.">
+  <title>Tài khoản quảng cáo — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-accounts">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Tài khoản quảng cáo</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Advertiser inventory</span><h1>Tài khoản quảng cáo</h1><p>Theo dõi chi tiêu, phân bổ nhân sự, chương trình AAP và trạng thái đồng bộ của 30 tài khoản.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã tải mẫu import tài khoản">⇩ Mẫu import</button><button class="btn" id="ttExportAccounts" type="button">⇩ Xuất CSV</button><button class="btn btn-dark" type="button" data-toast="Đã mở quy trình thêm tài khoản demo">＋ Thêm tài khoản</button></div>
+        </div>
+
+        <section class="tt-grid tt-grid-4" aria-label="Tổng hợp tài khoản">
+          <article class="tt-mini-kpi"><span>Tổng tài khoản</span><strong>30</strong><small>thuộc 6 Business Center</small></article>
+          <article class="tt-mini-kpi"><span>Đang chi tiêu</span><strong>24</strong><small class="good">80% danh mục</small></article>
+          <article class="tt-mini-kpi"><span>Không chi tiêu</span><strong>6</strong><small class="warn">20% danh mục</small></article>
+          <article class="tt-mini-kpi"><span>Cần xử lý</span><strong>6</strong><small class="bad">Hạn chế, lỗi đồng bộ hoặc quyền</small></article>
+        </section>
+
+        <section class="tt-spend-flow mt-16" aria-label="Phân loại dữ liệu chi tiêu">
+          <article class="tt-spend-card"><span>01 · Nguồn dữ liệu</span><h2>Actual Spend</h2><strong>7,59 tỷ</strong><p>Chi tiêu thực tế đồng bộ từ tài khoản.</p><button type="button" class="tt-tooltip" title="Không bao gồm số liệu do người dùng tự ước tính">?</button></article>
+          <i>→</i>
+          <article class="tt-spend-card"><span>02 · Rule Engine</span><h2>Eligible Spend</h2><strong>7,02 tỷ</strong><p>Sau loại trừ 566 triệu không đủ điều kiện.</p><button type="button" class="tt-tooltip" title="Áp dụng Barem BOD v2 và điều kiện AAP">?</button></article>
+          <i>→</i>
+          <article class="tt-spend-card"><span>03 · Phân bổ</span><h2>Attributed Spend</h2><strong>6,90 tỷ</strong><p>Đã gán cho nhân sự hoặc team phụ trách.</p><button type="button" class="tt-tooltip" title="124 triệu đang chờ hoàn tất phân bổ">?</button></article>
+          <i>→</i>
+          <article class="tt-spend-card"><span>04 · Xác nhận</span><h2>Confirmed Spend</h2><strong>6,56 tỷ</strong><p>Leader xác nhận và sẵn sàng chốt KPI.</p><button type="button" class="tt-tooltip" title="341 triệu đang chờ đối soát">?</button></article>
+        </section>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Danh sách advertiser</h2><p>Dữ liệu đa tiền tệ đã quy đổi sang VND theo tỷ giá kỳ báo cáo</p></div><div class="tt-view-actions"><button class="btn btn-sm" type="button" data-toast="Đã lưu chế độ xem này">☆ Lưu chế độ xem</button><button class="btn btn-sm" type="button" data-toast="Đã chọn cột hiển thị">⚙ Cột</button></div></div>
+          <div class="tt-panel-body">
+            <div class="tt-toolbar">
+              <label class="tt-search"><span>⌕</span><input class="input" id="ttAccountSearch" placeholder="Tên tài khoản hoặc Advertiser ID…" autocomplete="off"></label>
+              <div class="tt-filters">
+                <select class="select" id="ttAccountStatus" aria-label="Trạng thái tài khoản"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="no-spend">Không chi tiêu</option><option value="restricted">Bị hạn chế</option><option value="closed">Đã đóng</option><option value="lost">Mất quyền truy cập</option><option value="sync-error">Lỗi đồng bộ</option></select>
+                <select class="select" id="ttAccountBc" aria-label="Business Center"><option value="">Tất cả BC</option><option value="BC-GMX-001">Stellar Commerce Asia</option><option value="BC-GMX-002">Aurora Brand Network</option><option value="BC-GMX-003">Vertex SEA Commerce</option><option value="BC-GMX-004">Nova D2C Portfolio</option><option value="BC-GMX-005">Kinetic Growth Hub</option><option value="BC-GMX-006">Orion Cross-border</option></select>
+                <select class="select" id="ttAccountStaff" aria-label="Nhân sự"><option value="">Tất cả nhân sự</option><option value="STF-001">Minh Trần</option><option value="STF-002">Hoàng Nam</option><option value="STF-003">Thu Hà</option></select>
+                <select class="select" id="ttAccountProgram" aria-label="Chương trình"><option value="">Tất cả AAP</option><option value="AAP-GROWTH-08">Tăng trưởng tài khoản mới</option><option value="AAP-SPEND-08">Thúc đẩy chi tiêu tháng 08</option><option value="AAP-REACT-08">Tái kích hoạt tài khoản</option></select>
+                <button class="btn btn-sm" type="button" data-toast="Đã mở bộ lọc nâng cao">☷ Bộ lọc</button>
+              </div>
+            </div>
+            <div class="tt-active-filters"><span>Tháng 08/2026 <button type="button" aria-label="Xóa">×</button></span><span>Có dữ liệu đồng bộ <button type="button" aria-label="Xóa">×</button></span><button type="button" data-toast="Đã xóa toàn bộ bộ lọc">Xóa tất cả</button></div>
+            <div class="tt-bulk-bar" aria-live="polite"><span><strong>0</strong> tài khoản được chọn</span><button class="btn btn-sm" type="button" data-toast="Chọn tài khoản trước khi gán nhân sự">Gán nhân sự</button><button class="btn btn-sm" type="button" data-toast="Chọn tài khoản trước khi gắn AAP">Gắn AAP</button><button class="btn btn-sm" type="button" data-toast="Chọn tài khoản trước khi đồng bộ">Đồng bộ</button></div>
+            <div class="tt-table-wrap">
+              <table class="tt-table tt-table-wide" aria-label="Danh sách tài khoản quảng cáo">
+                <thead><tr><th><input type="checkbox" aria-label="Chọn tất cả"></th><th>Tài khoản / Advertiser ID</th><th>Business Center</th><th>Khách hàng / Thương hiệu</th><th>Thị trường</th><th>Múi giờ / Tiền tệ</th><th>Nhân sự / Team</th><th>Hôm nay</th><th>Actual tháng</th><th>Eligible</th><th>Attributed</th><th>Confirmed</th><th>MoM</th><th>AAP áp dụng</th><th>Trạng thái</th><th>Sync cuối</th><th>Cảnh báo</th><th>Thao tác</th></tr></thead>
+                <tbody id="ttAccountRows"></tbody>
+              </table>
+            </div>
+            <div class="pagination"><span>Hiển thị 1–10 trên 30 tài khoản</span><div class="page-buttons"><button class="page-btn" type="button" disabled>‹</button><button class="page-btn active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button><button class="page-btn" type="button">›</button></div></div>
+          </div>
+        </section>
+
+        <div class="tt-grid tt-grid-3 mt-16">
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Loại trừ chi tiêu</h2><p>550 triệu chưa đủ Eligible</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở danh sách điều chỉnh">Chi tiết</button></div><div class="tt-panel-body"><div class="tt-metric-list"><div><span>Chưa đạt mức tối thiểu</span><strong>280 triệu</strong></div><div><span>Ngành hàng loại trừ</span><strong>170 triệu</strong></div><div><span>Chờ xác minh nguồn</span><strong>100 triệu</strong></div></div></div></section>
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Phân bổ nhân sự</h2><p>Kiểm soát tổng tỷ lệ đóng góp</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở màn hình phân bổ">Gán tài khoản</button></div><div class="tt-panel-body"><div class="tt-metric-list"><div><span>Đã phân bổ đủ 100%</span><strong>27 TK</strong></div><div><span>Chưa được gán</span><strong class="bad">2 TK</strong></div><div><span>Phân bổ trùng</span><strong class="bad">1 TK</strong></div></div></div></section>
+          <section class="tt-panel"><div class="tt-panel-head"><div><h2>Cơ hội AAP</h2><p>Tài khoản gần đạt mốc thưởng</p></div><a class="btn btn-sm" href="tt4b-aap.html">Xem AAP</a></div><div class="tt-panel-body"><div class="tt-metric-list"><div><span>Gần đạt trong 10%</span><strong class="good">5 TK</strong></div><div><span>Đã đủ điều kiện</span><strong>12 TK</strong></div><div><span>Không đủ điều kiện</span><strong>6 TK</strong></div></div></div></section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

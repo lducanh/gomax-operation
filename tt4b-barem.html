@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Barem BOD và KPI Rule Engine của TT4B.">
+  <title>Barem BOD — TT4B · GoMax OS</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tt4b.css?v=13">
+</head>
+<body data-page="tt4b-barem">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="tt-content tt-page">
+        <nav class="tt-breadcrumb" aria-label="Breadcrumb"><a href="tt4b.html">TT4B</a><span>›</span><strong>Barem BOD</strong></nav>
+        <div class="tt-page-head">
+          <div><span class="tt-eyebrow">Structured KPI Rule Engine</span><h1>Barem BOD</h1><p>Thiết lập KPI theo tháng, quản lý version, luồng duyệt và khóa dữ liệu tính hiệu suất.</p></div>
+          <div class="tt-head-actions"><button class="btn" type="button" data-toast="Đã mở lịch sử phiên bản">↺ Lịch sử version</button><button class="btn btn-danger" id="ttLockPeriod" type="button">▣ Khóa tháng 08</button><button class="btn btn-dark" id="ttCreateBarem" type="button">＋ Tạo Barem</button></div>
+        </div>
+
+        <section class="tt-grid tt-grid-4" aria-label="Tổng hợp barem">
+          <article class="tt-mini-kpi"><span>Barem đang áp dụng</span><strong>1</strong><small>BOD tháng 08/2026 · v2</small></article>
+          <article class="tt-mini-kpi"><span>KPI có hiệu lực</span><strong>5</strong><small>Tổng trọng số 100%</small></article>
+          <article class="tt-mini-kpi"><span>Đối tượng áp dụng</span><strong>8</strong><small>Nhân sự thuộc 3 team</small></article>
+          <article class="tt-mini-kpi"><span>Trạng thái kỳ</span><strong>Đang chạy</strong><small class="warn">Chưa khóa kết quả</small></article>
+        </section>
+
+        <section class="tt-panel mt-16">
+          <div class="tt-panel-head"><div><h2>Danh sách Barem BOD</h2><p>Barem đang áp dụng được version hóa và không ghi đè dữ liệu cũ</p></div><div class="tt-filters"><select class="select"><option>Tất cả tháng</option><option>08/2026</option><option>07/2026</option></select><select class="select"><option>Tất cả trạng thái</option><option>Đang áp dụng</option><option>Đã khóa</option><option>Nháp</option></select></div></div>
+          <div class="tt-panel-body">
+            <div class="tt-table-wrap"><table class="tt-table" aria-label="Danh sách barem"><thead><tr><th>Tên barem</th><th>Tháng áp dụng</th><th>Version</th><th>Phạm vi</th><th>Số KPI</th><th>Trọng số</th><th>Trạng thái</th><th>Người tạo</th><th>Người duyệt</th><th>Cập nhật</th><th>Kết quả</th><th>Thao tác</th></tr></thead><tbody id="ttBaremRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <div class="tt-grid tt-grid-2 mt-16">
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Barem tháng 08/2026 · Version 2</h2><p>Áp dụng từ 01/08 đến 31/08 · TT4B Enterprise, Growth và Cross-border</p></div><span class="tt-badge success">Đang áp dụng</span></div>
+            <div class="tt-panel-body">
+              <div class="tt-barem-summary"><div><span>Mục tiêu Eligible Spend</span><strong>9,2 tỷ</strong></div><div><span>Điểm tối đa</span><strong>100</strong></div><div><span>Cho phép vượt</span><strong>Tối đa 120%</strong></div></div>
+              <div class="tt-rule-summary-list">
+                <div><span><b>01</b> Eligible Spend</span><strong>40%</strong><small>Kết quả / 9,2 tỷ · cap 120%</small></div>
+                <div><span><b>02</b> Tài khoản có chi tiêu</span><strong>20%</strong><small>24 / 24 tài khoản · cap 100%</small></div>
+                <div><span><b>03</b> Tăng trưởng chi tiêu</span><strong>15%</strong><small>Mục tiêu +10% MoM</small></div>
+                <div><span><b>04</b> BC vận hành ổn định</span><strong>10%</strong><small>Mục tiêu 5 Business Center</small></div>
+                <div><span><b>05</b> Tài khoản đạt AAP</span><strong>15%</strong><small>Mục tiêu 8 tài khoản</small></div>
+              </div>
+            </div>
+          </section>
+          <section class="tt-panel">
+            <div class="tt-panel-head"><div><h2>Phiên bản và phê duyệt</h2><p>Mọi thay đổi đều được lưu trong Audit Log</p></div><button class="btn btn-sm" type="button" data-toast="Đã mở so sánh version 1 và 2">So sánh v1 ↔ v2</button></div>
+            <div class="tt-panel-body">
+              <ol class="tt-approval-timeline">
+                <li class="done"><i>✓</i><div><strong>Tạo Barem Version 1</strong><span>Nguyễn Anh · 28/07/2026, 09:12</span></div></li>
+                <li class="done"><i>✓</i><div><strong>Leader góp ý mục tiêu spend</strong><span>Minh Trần · 29/07/2026, 14:28</span></div></li>
+                <li class="done"><i>✓</i><div><strong>Tạo Version 2</strong><span>Tăng cap Eligible Spend từ 100% lên 120%</span></div></li>
+                <li class="current"><i>4</i><div><strong>Đang áp dụng</strong><span>Kết quả được tính lại từ 01/08/2026</span></div></li>
+                <li><i>5</i><div><strong>Khóa kỳ</strong><span>Chờ đối soát và BOD duyệt kết quả</span></div></li>
+              </ol>
+              <div class="tt-form-actions"><button class="btn" type="button" data-toast="Đã tạo bản sao Barem v2">Nhân bản</button><button class="btn btn-dark" id="ttApproveBarem" type="button">Duyệt Barem</button></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="tt-panel mt-16"><div class="tt-panel-head"><div><h2>Minh họa công thức điểm</h2><p>Rule Engine áp dụng công thức ngoài lớp giao diện</p></div><span class="tt-badge info">Kết quả demo</span></div><div class="tt-panel-body"><div class="tt-formula-flow"><div><span>Kết quả Eligible Spend</span><strong>7,02 tỷ</strong></div><i>÷</i><div><span>Mục tiêu</span><strong>9,2 tỷ</strong></div><i>=</i><div><span>Tỷ lệ hoàn thành</span><strong>76,4%</strong></div><i>×</i><div><span>Trọng số</span><strong>40%</strong></div><i>=</i><div class="highlight"><span>Điểm KPI</span><strong>30,5</strong></div></div><p class="tt-note">KPI dạng bậc, điều kiện đạt/không đạt và khoảng giá trị có thể cấu hình riêng trong Rule Builder.</p></div></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop tt-modal-backdrop" id="ttBaremModal" aria-hidden="true">
+    <div class="modal tt-modal tt-modal-wide" role="dialog" aria-modal="true" aria-labelledby="ttBaremModalTitle">
+      <div class="modal-header tt-modal-head"><div><span class="tt-eyebrow">KPI Rule Builder</span><h2 id="ttBaremModalTitle">Tạo Barem BOD</h2><p>Thiết lập phạm vi, version và các quy tắc KPI có dữ liệu cấu trúc.</p></div><button class="modal-close" type="button" data-modal-close aria-label="Đóng">×</button></div>
+      <form id="ttBaremForm" novalidate>
+        <div class="tt-form-grid">
+          <label class="tt-field span-2"><span>Tên Barem <b>*</b></span><input class="input" name="baremName" value="Barem BOD tháng 09/2026" required></label>
+          <label class="tt-field"><span>Tháng áp dụng <b>*</b></span><input class="input" name="month" type="month" value="2026-09" required></label>
+          <label class="tt-field"><span>Version <b>*</b></span><input class="input" name="version" value="1" required></label>
+          <label class="tt-field"><span>Ngày bắt đầu</span><input class="input" name="startDate" type="date" value="2026-09-01"></label>
+          <label class="tt-field"><span>Ngày kết thúc</span><input class="input" name="endDate" type="date" value="2026-09-30"></label>
+          <label class="tt-field"><span>Phạm vi áp dụng</span><select class="select" name="scope"><option>Toàn bộ TT4B</option><option>Theo team</option><option>Theo cá nhân</option><option>Theo BC</option><option>Theo thị trường</option></select></label>
+          <label class="tt-field"><span>Team áp dụng</span><select class="select" name="team"><option>Tất cả 3 team</option><option>TT4B Enterprise</option><option>TT4B Growth</option><option>TT4B Cross-border</option></select></label>
+          <label class="tt-field"><span>Người duyệt <b>*</b></span><select class="select" name="approverId" required><option value="bod">BOD · Nguyễn Anh</option><option value="finance">Finance Director · Phương Lê</option></select></label>
+          <label class="tt-field"><span>Cho phép tính vượt</span><select class="select" name="overachievement"><option>Tối đa 120%</option><option>Không vượt 100%</option><option>Tối đa 150%</option><option>Tùy chỉnh</option></select></label>
+          <label class="tt-field span-2"><span>Ghi chú</span><textarea class="textarea" name="notes" placeholder="Mục tiêu và nguyên tắc áp dụng trong tháng…"></textarea></label>
+        </div>
+
+        <section class="tt-rule-builder">
+          <div class="tt-rule-builder-head"><div><h3>KPI rules</h3><p>Tổng trọng số phải bằng 100% trước khi gửi duyệt.</p></div><div class="tt-weight-total"><span>Tổng trọng số</span><strong id="ttWeightTotal">0%</strong></div></div>
+          <div id="ttRuleRows" class="tt-rule-list"></div>
+          <button class="btn" id="ttAddRule" type="button">＋ Thêm KPI rule</button>
+        </section>
+        <div class="tt-version-notice"><span>ⓘ</span><p>Nếu sửa Barem đang áp dụng, hệ thống sẽ tạo version mới và yêu cầu xác nhận có tính lại dữ liệu cũ hay không.</p></div>
+        <div class="tt-form-actions"><button class="btn" type="button" data-modal-close>Hủy</button><button class="btn" type="button" data-toast="Đã lưu Barem vào bản nháp">Lưu nháp</button><button class="btn btn-dark" id="ttSaveBarem" type="button">Lưu và gửi duyệt</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+  <script src="assets/js/tt4b.js?v=12"></script>
+</body>
+</html>

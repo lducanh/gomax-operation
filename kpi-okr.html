@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>KPI & OKR Intelligence — GoMax OS</title>
+  <meta name="description" content="GoMax OS demo enterprise dashboard với dữ liệu mô phỏng.">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/tsp-enterprise.css?v=12">
+</head>
+<body data-page="kpi">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="appTopbar"></header>
+      <div class="content">
+  <div class="page-banner"><div><h1>KPI & OKR Intelligence</h1><p>AI kết hợp dữ liệu thực tế, barem BOD và chính sách TikTok để đề xuất target có cơ sở, sau đó BOD hoặc trưởng bộ phận phê duyệt.</p></div><div class="banner-actions"><button class="btn" data-toast="Đã lưu kịch bản KPI demo">Lưu kịch bản</button><button id="generateTarget" class="btn btn-dark">✦ AI tạo target</button></div></div>
+  <section class="grid grid-2"><article class="card card-pad"><div class="card-header"><div><div class="card-title">Thông số đầu vào</div><div class="card-desc">Điều chỉnh để mô phỏng phương án KPI</div></div></div>
+    <div class="slider-row"><div><label>Active shop hiện tại</label><input id="currentShops" data-kpi-slider data-unit=" shop" type="range" min="100" max="400" value="286"></div><div class="slider-value" data-value-for="currentShops">286 shop</div></div>
+    <div class="slider-row"><div><label>Target cuối kỳ</label><input id="targetShops" data-kpi-slider data-unit=" shop" type="range" min="200" max="500" value="320"></div><div class="slider-value" data-value-for="targetShops">320 shop</div></div>
+    <div class="slider-row"><div><label>Retention dự kiến</label><input id="retention" data-kpi-slider data-unit="%" type="range" min="60" max="100" value="88"></div><div class="slider-value" data-value-for="retention">88%</div></div>
+    <div class="slider-row"><div><label>Tỷ lệ chuyển đổi lead → shop</label><input id="conversion" data-kpi-slider data-unit="%" type="range" min="20" max="100" value="62"></div><div class="slider-value" data-value-for="conversion">62%</div></div>
+    <div class="slider-row"><div><label>Số nhân sự phân bổ</label><input id="staff" data-kpi-slider data-unit=" người" type="range" min="3" max="8" value="5"></div><div class="slider-value" data-value-for="staff">5 người</div></div>
+  </article><article class="card card-pad"><div class="card-header"><div><div class="card-title">AI Target Recommendation</div><div class="card-desc">Kết quả thay đổi theo thông số bên trái</div></div><span class="badge badge-purple">AI Demo</span></div><div class="recommendation"><h3>Phương án đề xuất</h3><p id="aiRecommendation"></p></div><div class="grid grid-2 mt-16"><div class="report-card"><span class="muted">Tiến độ hiện tại</span><h3>84%</h3><p>9/14 nhân sự đang vượt tiến độ.</p></div><div class="report-card"><span class="muted">Nguy cơ</span><h3>12 shop</h3><p>Cần ưu tiên chăm sóc để hạn chế churn.</p></div></div></article></section>
+  <section class="card card-pad mt-16"><div class="card-header"><div><div class="card-title">Phân bổ target theo nhân sự</div><div class="card-desc">AI phân bổ dựa trên hiệu suất lịch sử; cần trưởng bộ phận duyệt trước khi áp dụng</div></div><button class="btn btn-sm" data-toast="Đã gửi target demo cho trưởng bộ phận">Gửi phê duyệt</button></div><div class="table-wrap"><table class="target-table"><thead><tr><th>Nhân sự</th><th>Team</th><th>Target add shop</th><th>Active kỳ vọng</th><th>GMV target</th></tr></thead><tbody id="targetRows"></tbody></table></div></section>
+  <section class="grid grid-3 mt-16"><article class="report-card"><span class="badge badge-blue">Objective 01</span><h3>Đạt 320 active shop</h3><p>Duy trì đủ quyền dữ liệu và đạt ngưỡng retention theo chính sách.</p></article><article class="report-card"><span class="badge badge-green">Key Result</span><h3>55 shop mới đủ chuẩn</h3><p>Shop phải active và duy trì authorization cần thiết.</p></article><article class="report-card"><span class="badge badge-orange">Key Result</span><h3>Retention ≥ 88%</h3><p>Giảm churn bằng cảnh báo sớm và phân công chăm sóc.</p></article></section>
+</div>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>
